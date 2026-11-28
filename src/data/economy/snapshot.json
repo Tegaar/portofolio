@@ -4,60 +4,62 @@
     {
       "id": "bi-rate",
       "title": "BI-Rate",
-      "currentValue": 5.75,
+      "currentValue": 6,
       "previousValue": 5.75,
       "unit": "percent",
+      "precision": 2,
       "observationPeriod": {
+        "kind": "date",
+        "iso": "2026-11-18"
+      },
+      "comparisonPeriod": {
         "kind": "date",
         "iso": "2026-10-21"
       },
-      "comparisonPeriod": {
-        "kind": "month",
-        "iso": "2026-09"
-      },
       "comparisonContext": "policy decision",
       "sourceName": "Bank Indonesia",
-      "sourceUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
-      "checkedAt": "2026-11-17",
-      "precision": 2,
       "sourceIdentity": "bi:policy:bi-rate",
-      "retrievedAt": null,
-      "publishedAt": null,
-      "updateMode": "manual",
-      "verificationStatus": "manually_verified",
-      "freshnessStatus": "unknown",
+      "sourceUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+      "checkedAt": "2026-11-28",
+      "retrievedAt": "2026-11-28T16:04:28.507Z",
+      "publishedAt": "2026-11-18",
+      "updateMode": "automatic",
+      "verificationStatus": "verified",
+      "freshnessStatus": "fresh",
       "provenance": {
-        "method": "legacy-manual",
-        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+        "method": "official-html-table",
+        "retrievalUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+        "sha256": "cef5126338596b1509c51ca8058bf61243b3f96758a28c6efffa845101a0a58b"
       }
     },
     {
       "id": "jisdor",
       "title": "USD/IDR JISDOR",
-      "currentValue": 18264,
-      "previousValue": 18250,
+      "currentValue": 18375,
+      "previousValue": 18390,
       "unit": "idr-per-usd",
+      "precision": 0,
       "observationPeriod": {
         "kind": "date",
-        "iso": "2026-11-17"
+        "iso": "2026-11-27"
       },
       "comparisonPeriod": {
         "kind": "date",
-        "iso": "2026-11-16"
+        "iso": "2026-11-26"
       },
       "sourceName": "Bank Indonesia",
-      "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-      "checkedAt": "2026-11-17",
-      "precision": 0,
       "sourceIdentity": "bi:fx:jisdor-usd-idr",
-      "retrievedAt": null,
-      "publishedAt": null,
-      "updateMode": "manual",
-      "verificationStatus": "manually_verified",
-      "freshnessStatus": "unknown",
+      "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
+      "checkedAt": "2026-11-28",
+      "retrievedAt": "2026-11-28T16:04:28.507Z",
+      "publishedAt": "2026-11-27",
+      "updateMode": "automatic",
+      "verificationStatus": "verified",
+      "freshnessStatus": "fresh",
       "provenance": {
-        "method": "legacy-manual",
-        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+        "method": "official-html-table",
+        "retrievalUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
+        "sha256": "e3d7f053a553858d906bf5fd3a81f136d048ee54ba84a9072d06e7fecce6164a"
       }
     },
     {
