@@ -1,0 +1,37 @@
+---
+import { Play, X } from 'lucide-react';
+import ImagePreviewLink from './ImagePreviewLink.astro';
+import type { ProjectPreview } from '../../data/projects';
+interface Props { preview: ProjectPreview; videoId: string; title: string }
+const { preview, videoId, title } = Astro.props;
+---
+
+<div class="podcast-preview" data-video-preview data-video-id={videoId} data-video-title={title}>
+  <div class="podcast-cover">
+    <ImagePreviewLink src={preview.src} alt={preview.alt}>
+      <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" decoding="async" />
+    </ImagePreviewLink>
+  </div>
+  <button class="podcast-play" type="button" data-video-play hidden><Play size={19} aria-hidden="true" /> Play 25s preview</button>
+  <div class="podcast-player" data-video-player hidden></div>
+  <button class="podcast-stop" type="button" data-video-stop hidden aria-label="Close video preview"><X size={18} aria-hidden="true" /></button>
+  <p class="podcast-status" data-video-status role="status" hidden></p>
+</div>
+
+<script>
+  import { initializeVideoPreviews } from '../../lib/video-preview';
+  initializeVideoPreviews();
+</script>
+
+<style>
+  .podcast-preview { position: relative; min-height: 200px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px) 0 0; border-bottom: 1px solid var(--border-default); background: var(--surface-page); }
+  .podcast-cover, .podcast-player { position: absolute; inset: 0; }
+  .podcast-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .podcast-player { z-index: 3; background: #000; }
+  .podcast-player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .podcast-play { position: absolute; z-index: 2; left: 50%; bottom: var(--space-4); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-size); max-width: calc(100% - 2rem); padding: var(--space-2) var(--space-3); transform: translateX(-50%); border: 1px solid var(--border-interactive); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: 0.75rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .podcast-stop { position: absolute; z-index: 4; top: var(--space-2); right: var(--space-2); display: grid; place-items: center; min-width: var(--control-size); min-height: var(--control-size); padding: 0; border: 1px solid var(--border-default); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--text-primary); cursor: pointer; }
+  .podcast-status { position: absolute; z-index: 5; inset: auto var(--space-2) var(--space-2); margin: 0; padding: var(--space-2); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-secondary); font-size: 0.6875rem; line-height: 1.5; }
+  .podcast-preview[data-video-state='idle'] .podcast-status { bottom: 4.25rem; pointer-events: none; }
+  .podcast-play:hover, .podcast-stop:hover { border-color: var(--accent-primary); }
+</style>

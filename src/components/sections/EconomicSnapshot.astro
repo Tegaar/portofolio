@@ -1,0 +1,60 @@
+---
+import EconomicIndicatorCard from '../ui/EconomicIndicatorCard.astro';
+import { economicSnapshot } from '../../data/economy/snapshot';
+---
+
+<div class="economic-snapshot" id="economic-snapshot" data-economic-snapshot>
+  <p class="snapshot-scroll-hint" id="snapshot-scroll-hint">Swipe or use arrow keys to explore all four indicators.</p>
+  <div class="snapshot-cards" role="region" aria-label="Indonesian economic indicators" aria-describedby="snapshot-scroll-hint" tabindex="0">
+    {economicSnapshot.map((indicator) => <EconomicIndicatorCard indicator={indicator} />)}
+  </div>
+</div>
+
+<script>
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+
+  const snapshot = document.querySelector<HTMLElement>('[data-economic-snapshot]');
+  if (snapshot) initializeScrollReveal(snapshot, '[data-snapshot-card]', { stateKey: 'revealed', threshold: 0.15 });
+</script>
+
+<style>
+  .economic-snapshot { min-width: 0; }
+
+  .snapshot-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 20rem);
+    align-items: stretch;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.375rem;
+    padding-bottom: 0.875rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-interactive) transparent;
+    border-radius: var(--radius-panel);
+  }
+
+  .snapshot-cards > :global(*) { scroll-snap-align: start; }
+  .snapshot-scroll-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 40rem) {
+    .snapshot-cards { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+  }
+
+  @media (min-width: 64rem) {
+    .snapshot-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snapshot-cards { scroll-behavior: smooth; }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import EditorialPortrait from '../ui/EditorialPortrait.astro';
+import { aboutProfile } from '../../data/profile';
+import { sectionIds } from '../../data/site';
+
+const { portrait } = aboutProfile;
+const titleId = `${sectionIds.about}-title`;
+---
+
+<section class="about" id={sectionIds.about} aria-labelledby={titleId} data-about>
+  <div class="container about-layout">
+    <div class="about-portrait" data-about-group="portrait">
+      <div data-about-reveal="portrait">
+        <EditorialPortrait portrait={portrait} />
+      </div>
+    </div>
+
+    <div class="about-copy" data-about-group="text">
+      <header class="about-heading">
+        <p class="eyebrow" data-about-reveal="label">{aboutProfile.label}</p>
+        <h2 id={titleId} data-about-reveal="headline">{aboutProfile.headline.lead}{' '}<span>{aboutProfile.headline.emphasis}</span></h2>
+      </header>
+      {aboutProfile.paragraphs.map((paragraph, index) => (
+        <p class="about-paragraph" data-about-reveal="paragraph" style={`--about-delay: ${250 + index * 200}ms`}>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeAboutReveal } from '../../lib/about-reveal';
+
+  initializeAboutReveal();
+</script>
+
+<style>
+  .about {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--border-default);
+  }
+
+  .about-layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    max-width: 68rem;
+  }
+
+  .about-portrait {
+    width: min(100%, 18rem);
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .about-copy { min-width: 0; max-width: 40rem; }
+  .about-heading { margin-bottom: var(--space-6); }
+  .eyebrow { margin-bottom: var(--space-3); }
+
+  h2 {
+    max-width: 22ch;
+    margin: 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    line-height: 1.18;
+  }
+
+  h2 span { color: var(--accent-primary); }
+  .about-paragraph { color: var(--text-secondary); font-size: 1rem; line-height: 1.85; }
+  .about-paragraph + .about-paragraph { margin-top: var(--space-4); }
+
+  @media (min-width: 56rem) {
+    .about-layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+    .about-portrait {
+      width: clamp(17rem, 43vh, 22rem);
+      width: clamp(17rem, 43svh, 22rem);
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-about-revealed='pending'] [data-about-reveal] { opacity: 0; }
+    [data-about-revealed='pending'] [data-about-reveal='portrait'] { transform: translateY(1.5rem) scale(0.97); }
+    [data-about-revealed='pending'] [data-about-reveal='headline'],
+    [data-about-revealed='pending'] [data-about-reveal='paragraph'] { transform: translateY(1.25rem); }
+
+    [data-about-revealed='true'] [data-about-reveal='portrait'] {
+      animation: about-portrait-arrive 880ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    }
+    [data-about-revealed='true'] [data-about-reveal='label'] {
+      animation: about-label-arrive 500ms var(--ease-standard) both;
+    }
+    [data-about-revealed='true'] [data-about-reveal='headline'] {
+      animation: about-text-arrive 700ms 100ms var(--ease-standard) both;
+    }
+    [data-about-revealed='true'] [data-about-reveal='paragraph'] {
+      animation: about-text-arrive 650ms var(--about-delay) var(--ease-standard) both;
+    }
+  }
+
+  @keyframes about-portrait-arrive {
+    from { opacity: 0; transform: translateY(1.5rem) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes about-label-arrive {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes about-text-arrive {
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to { opacity: 1; transform: none; }
+  }
+</style>

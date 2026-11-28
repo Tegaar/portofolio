@@ -1,0 +1,96 @@
+---
+import { researchCaseStudy as research, thesisEvidence as evidence, coefficientLabel, pValueLabel, significanceLabel } from '../../data/case-studies';
+import type { ProjectPreview } from '../../data/projects';
+import KeyFindings from './KeyFindings.astro';
+import ImagePreviewLink from './ImagePreviewLink.astro';
+
+interface Props { preview?: ProjectPreview; period: string }
+const { preview, period } = Astro.props;
+---
+
+<div class="research-case-study" data-research-case-study>
+  <section aria-labelledby="research-overview-title">
+    <h2 id="research-overview-title">Research Overview</h2>
+    <p>{research.overview}</p>
+  </section>
+  <section aria-labelledby="sample-title">
+    <h2 id="sample-title">Sample and Data</h2>
+    <dl class="sample-summary">
+      <div><dt>Companies</dt><dd>{evidence.companies}</dd></div>
+      <div><dt>Observations</dt><dd>{evidence.observations}</dd></div>
+      <div><dt>Period</dt><dd>{period}</dd></div>
+    </dl>
+    <p>{research.sample}</p>
+    <p>{research.dataSources}</p>
+  </section>
+  <section aria-labelledby="methodology-title">
+    <h2 id="methodology-title">Variables and Methodology</h2>
+    <dl class="variables">
+      {research.variables.map((variable) => <div><dt>{variable.label}</dt><dd>{variable.definition}</dd></div>)}
+    </dl>
+    {research.methodology.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="source-note">Operational definitions: original thesis, Chapter III, Table 3.3, pp. 66–68.</p>
+  </section>
+  <section aria-labelledby="regression-title">
+    <h2 id="regression-title">Regression Results</h2>
+    <div class="results-scroll" role="region" aria-label="Four-variable regression results; scroll horizontally if needed" tabindex="0">
+      <table>
+        <caption>Fixed Effects Model · Dependent variable: Tobin’s Q · 5% significance level</caption>
+        <thead><tr><th scope="col">Variable</th><th scope="col">Coefficient</th><th scope="col">p-value</th><th scope="col">Association</th></tr></thead>
+        <tbody>{evidence.regression.map((row) => (
+          <tr data-regression-variable={row.id}>
+            <th scope="row">{row.label}</th><td>{coefficientLabel(row.coefficient)}</td><td>{pValueLabel(row.pValue)}</td><td>{significanceLabel(row)}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <dl class="model-statistics">
+      <div><dt>R-squared</dt><dd>{evidence.rSquared.toFixed(6)}</dd></div>
+      <div><dt>Adjusted R-squared</dt><dd>{evidence.adjustedRSquared.toFixed(6)}</dd></div>
+      <div><dt>F-statistic</dt><dd>{evidence.fStatistic.toFixed(5)}</dd></div>
+      <div><dt>Prob(F-statistic)</dt><dd>{pValueLabel(evidence.fP)}</dd></div>
+    </dl>
+    <p class="source-note">Source: {research.resultsSource} {research.consistencyNote}</p>
+    {preview && <figure class="research-preview" data-preview-status={preview.status}>
+      <ImagePreviewLink src={preview.src} alt={preview.alt}>
+        <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" decoding="async" />
+      </ImagePreviewLink>
+      <figcaption>Original undergraduate thesis excerpt; the readable regression results are transcribed above.</figcaption>
+    </figure>}
+  </section>
+  <KeyFindings findings={research.keyFindings} />
+  <section aria-labelledby="conclusion-title">
+    <h2 id="conclusion-title">Research Conclusion and Limitations</h2>
+    <p>{research.conclusion}</p>
+    <p class="source-note">{research.limitations}</p>
+  </section>
+</div>
+
+<style>
+  .research-case-study { min-width: 0; }
+  section { margin-top: var(--space-8); }
+  h2 { margin: 0 0 var(--space-4); font-size: 1.375rem; font-weight: 550; letter-spacing: -0.02em; }
+  p, dd { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.75; }
+  p + p { margin-top: var(--space-3); }
+  dl { margin: 0 0 var(--space-4); }
+  dd { margin: 0; }
+  dt { font-size: 0.875rem; font-weight: 550; }
+  .sample-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); padding-block: var(--space-4); border-block: 1px solid var(--border-default); }
+  .sample-summary dt { color: var(--text-muted); font-size: 0.75rem; }
+  .sample-summary dd { color: var(--accent-primary); font-size: clamp(1rem, 3vw, 1.5rem); font-variant-numeric: tabular-nums; }
+  .variables > div + div { margin-top: var(--space-3); }
+  .source-note, figcaption { color: var(--text-muted); font-size: 0.8125rem; line-height: 1.7; }
+  .results-scroll { width: 100%; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-4); }
+  table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.6; }
+  caption { padding-bottom: var(--space-3); text-align: left; color: var(--text-secondary); }
+  th, td { padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--border-default); text-align: left; vertical-align: top; }
+  thead th { font-weight: 600; }
+  tbody th { font-weight: 500; }
+  td { color: var(--text-secondary); }
+  td:nth-child(2), td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .model-statistics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .model-statistics dd { font-variant-numeric: tabular-nums; }
+  .research-preview { width: min(100%, 22rem); margin: var(--space-6) auto 0; }
+  .research-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--border-default); border-radius: var(--radius-panel); }
+  figcaption { margin-top: var(--space-2); }
+</style>

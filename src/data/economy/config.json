@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "holidays": [],
+  "indicators": {
+    "bi-rate": { "mode": "automatic", "override": null, "freshness": { "maxCalendarDays": 35, "expectedReleaseOn": null } },
+    "jisdor": { "mode": "automatic", "override": null, "freshness": { "allowedMissingBusinessDays": 1, "publicationCutoff": "17:30" } },
+    "inflation-yoy": { "mode": "manual", "override": null, "freshness": { "releaseByDay": 7 } },
+    "consumer-confidence": { "mode": "automatic", "override": null, "freshness": { "releaseByDay": 15 } }
+  }
+}

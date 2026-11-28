@@ -10,7 +10,10 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "economy:dry-run": "node scripts/economy/update-snapshot.mjs --dry-run",
+    "economy:apply": "node scripts/economy/update-snapshot.mjs --apply",
+    "economy:verify": "node scripts/verify-economic-update.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -26,6 +29,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "fast-xml-parser": "5.12.1",
+    "fast-xml-validator": "1.4.4",
+    "fflate": "0.8.3",
+    "typescript": "^6.0.3",
+    "ultrahtml": "1.7.0"
   }
 }

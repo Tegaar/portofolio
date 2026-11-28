@@ -1,0 +1,124 @@
+{
+  "purpose": "Authentic 17 November 2026 historical test baseline only. Never imported by Astro or used by the production updater; intentionally fixed when production advances.",
+  "schemaVersion": 1,
+  "indicators": [
+    {
+      "id": "bi-rate",
+      "title": "BI-Rate",
+      "currentValue": 5.75,
+      "previousValue": 5.75,
+      "unit": "percent",
+      "observationPeriod": {
+        "kind": "date",
+        "iso": "2026-10-21"
+      },
+      "comparisonPeriod": {
+        "kind": "month",
+        "iso": "2026-09"
+      },
+      "comparisonContext": "policy decision",
+      "sourceName": "Bank Indonesia",
+      "sourceUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+      "checkedAt": "2026-11-17",
+      "precision": 2,
+      "sourceIdentity": "bi:policy:bi-rate",
+      "retrievedAt": null,
+      "publishedAt": null,
+      "updateMode": "manual",
+      "verificationStatus": "manually_verified",
+      "freshnessStatus": "unknown",
+      "provenance": {
+        "method": "legacy-manual",
+        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+      }
+    },
+    {
+      "id": "jisdor",
+      "title": "USD/IDR JISDOR",
+      "currentValue": 18264,
+      "previousValue": 18250,
+      "unit": "idr-per-usd",
+      "observationPeriod": {
+        "kind": "date",
+        "iso": "2026-11-17"
+      },
+      "comparisonPeriod": {
+        "kind": "date",
+        "iso": "2026-11-16"
+      },
+      "sourceName": "Bank Indonesia",
+      "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
+      "checkedAt": "2026-11-17",
+      "precision": 0,
+      "sourceIdentity": "bi:fx:jisdor-usd-idr",
+      "retrievedAt": null,
+      "publishedAt": null,
+      "updateMode": "manual",
+      "verificationStatus": "manually_verified",
+      "freshnessStatus": "unknown",
+      "provenance": {
+        "method": "legacy-manual",
+        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+      }
+    },
+    {
+      "id": "inflation-yoy",
+      "title": "Indonesian Inflation YoY",
+      "currentValue": 3.23,
+      "previousValue": 3.28,
+      "unit": "percent",
+      "observationPeriod": {
+        "kind": "month",
+        "iso": "2026-10"
+      },
+      "comparisonPeriod": {
+        "kind": "month",
+        "iso": "2026-09"
+      },
+      "sourceName": "Statistics Indonesia (BPS)",
+      "sourceUrl": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824026.aspx",
+      "sourceNote": "BPS inflation reading cited in the official Bank Indonesia release.",
+      "checkedAt": "2026-11-17",
+      "precision": 2,
+      "sourceIdentity": "bps:cpi:headline-national-yoy",
+      "retrievedAt": null,
+      "publishedAt": null,
+      "updateMode": "manual",
+      "verificationStatus": "manually_verified",
+      "freshnessStatus": "unknown",
+      "provenance": {
+        "method": "legacy-manual",
+        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+      }
+    },
+    {
+      "id": "consumer-confidence",
+      "title": "Consumer Confidence Index (IKK)",
+      "currentValue": 119.9,
+      "previousValue": 118.1,
+      "unit": "index-points",
+      "observationPeriod": {
+        "kind": "month",
+        "iso": "2026-10"
+      },
+      "comparisonPeriod": {
+        "kind": "month",
+        "iso": "2026-09"
+      },
+      "sourceName": "Bank Indonesia",
+      "sourceUrl": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824526.aspx",
+      "checkedAt": "2026-11-17",
+      "precision": 1,
+      "sourceIdentity": "bi:consumer-survey:ikk-headline",
+      "retrievedAt": null,
+      "publishedAt": null,
+      "updateMode": "manual",
+      "verificationStatus": "manually_verified",
+      "freshnessStatus": "unknown",
+      "provenance": {
+        "method": "legacy-manual",
+        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+      }
+    }
+  ]
+}

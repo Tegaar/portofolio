@@ -1,48 +1,42 @@
 ---
-import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { heroActions, heroProfile } from '../../data/profile';
 import IhsgChart from '../ui/IhsgChart.astro';
+import EconomicSnapshot from './EconomicSnapshot.astro';
+import { sectionIds } from '../../data/site';
 ---
 
-<section class="hero" aria-labelledby="hero-title" data-hero>
+<section class="hero" id={sectionIds.home} aria-labelledby="hero-title" data-hero>
   <div class="hero-ambient" aria-hidden="true"></div>
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1 id="hero-title"><span class="hero-greeting" data-hero-enter>{heroProfile.greeting}</span>{' '}<span class="hero-name" data-hero-enter>{heroProfile.name}</span></h1>
-      <p class="hero-positioning" data-hero-enter>
-        <span class="role-content">
-          <span class="role-sizer" aria-hidden="true">{heroProfile.positioning}</span>
-          <span class="role-fallback" data-role-fallback>{heroProfile.positioning}</span>
-          <button class="role-toggle" type="button" data-role-toggle aria-label="Pause role animation" hidden>
-            <span class="role-visual" data-role-animated aria-hidden="true"><span data-role-text data-roles={JSON.stringify(heroProfile.roles)}></span><span class="role-caret"></span></span>
-          </button>
-        </span>
-      </p>
-      <p class="hero-introduction" data-hero-enter>{heroProfile.introduction}</p>
+  <div class="container hero-opening">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="hero-greeting" data-hero-enter>{heroProfile.greeting}</span>{' '}<span class="hero-name" data-hero-enter>{heroProfile.name}</span></h1>
+        <p class="hero-positioning" data-hero-enter>
+          <span class="role-content">
+            <span class="role-sizer" aria-hidden="true">{heroProfile.positioning}</span>
+            <span class="role-fallback" data-role-fallback>{heroProfile.positioning}</span>
+            <button class="role-toggle" type="button" data-role-toggle aria-label="Pause role animation" hidden>
+              <span class="role-visual" data-role-animated aria-hidden="true"><span data-role-text data-roles={JSON.stringify(heroProfile.roles)}></span><span class="role-caret"></span></span>
+            </button>
+          </span>
+        </p>
+        <p class="hero-introduction" data-hero-enter>{heroProfile.introduction}</p>
 
-      <div class="hero-actions" aria-label="Portfolio resources">
-        {heroActions.map((action) => (
-          <div class="hero-action-group" data-hero-enter>
-            {action.href ? (
-              <a class:list={['hero-action', { 'hero-action--primary': action.id === 'projects' }]} href={action.href} download={action.download || undefined}>
+        <div class="hero-actions" aria-label="Portfolio resources">
+          {heroActions.map((action) => (
+            <div class="hero-action-group" data-hero-enter>
+              <a class="hero-action" href={action.href} target="_blank" rel="noopener noreferrer">
                 {action.label}
-                {action.download ? <Download size={17} aria-hidden="true" /> : <ArrowUpRight size={17} aria-hidden="true" />}
+                                {action.id === 'cv' ? <FileText size={17} aria-hidden="true" /> : <ArrowUpRight size={17} aria-hidden="true" />}
               </a>
-            ) : (
-              <button class:list={['hero-action', { 'hero-action--primary': action.id === 'projects' }]} type="button" disabled>
-                {action.label}
-                {action.download ? <Download size={17} aria-hidden="true" /> : <ArrowUpRight size={17} aria-hidden="true" />}
-              </button>
-            )}
-          </div>
-        ))}
+            </div>
+          ))}
+        </div>
       </div>
-
-      <a class="hero-scroll" href="#market-context" data-hero-enter>
-        <span>Market context</span><ArrowDown size={16} aria-hidden="true" />
-      </a>
+      <div class="hero-market" data-hero-enter><IhsgChart /></div>
     </div>
-    <div class="hero-market" data-hero-enter><IhsgChart /></div>
+    <EconomicSnapshot />
   </div>
 </section>
 
@@ -55,10 +49,11 @@ import IhsgChart from '../ui/IhsgChart.astro';
 <style>
   .hero {
     --hero-copy-gap: clamp(1rem, 1.5vw, 1.125rem);
+    --hero-padding-start: clamp(2.25rem, 4vw, 3.75rem);
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: clamp(2.25rem, 4vw, 3.75rem);
+    padding-block: var(--hero-padding-start) 2.5rem;
   }
 
   .hero::before,
@@ -91,11 +86,16 @@ import IhsgChart from '../ui/IhsgChart.astro';
     mask-image: radial-gradient(ellipse at 90% 35%, black, transparent 70%);
   }
 
+  .hero-opening {
+    display: grid;
+    max-width: 68rem;
+    gap: 1rem;
+  }
+
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    max-width: 68rem;
     gap: clamp(2.5rem, 5vw, 3.5rem);
   }
 
@@ -204,23 +204,23 @@ import IhsgChart from '../ui/IhsgChart.astro';
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-3);
     margin-top: 1.25rem;
   }
 
   .hero-action-group {
     display: grid;
-    flex: 1 1 11rem;
-    max-width: 16rem;
+    flex: 0 1 auto;
+    max-width: 100%;
   }
 
   .hero-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
     min-height: 3.25rem;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-3) 1.25rem;
     border: 1px solid var(--border-interactive);
     border-radius: var(--radius-control);
     background: var(--surface-raised);
@@ -233,47 +233,24 @@ import IhsgChart from '../ui/IhsgChart.astro';
       background-color var(--duration-fast) var(--ease-standard);
   }
 
-  .hero-action--primary {
-    border-color: var(--accent-primary);
-    background: var(--accent-primary);
-    color: var(--text-on-accent);
-  }
-
-  .hero-action:disabled {
-    cursor: not-allowed;
-  }
-
   @media (hover: hover) {
     a.hero-action:hover {
       border-color: var(--accent-primary);
-      background: var(--surface-hover);
+      background: color-mix(in srgb, var(--accent-primary) 10%, var(--surface-raised));
     }
-
-    a.hero-action--primary:hover {
-      background: var(--accent-hover);
-      color: var(--surface-page);
-    }
-  }
-
-  .hero-scroll {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: var(--control-size);
-    margin-top: 1.25rem;
-    color: var(--text-muted);
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .hero-scroll:hover {
-    color: var(--accent-primary);
   }
 
   @media (min-width: 64rem) {
+    .hero-opening {
+      gap: 1.5rem;
+    }
+
     .hero-grid {
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
       gap: clamp(1.75rem, 3.5vw, 3rem);
+      /* Give the opening row room; the Snapshot follows after a slight scroll. */
+      min-block-size: calc(100vh - var(--header-height) - var(--hero-padding-start) - 1rem);
+      min-block-size: calc(100svh - var(--header-height) - var(--hero-padding-start) - 1rem);
     }
   }
 
@@ -306,23 +283,15 @@ import IhsgChart from '../ui/IhsgChart.astro';
       animation: hero-arrive 650ms 220ms var(--ease-standard) both;
     }
 
-    .hero-scroll {
-      animation: hero-arrive 400ms 1000ms var(--ease-standard) both;
-    }
-
     .role-caret {
       animation: caret-blink 1000ms steps(2, jump-none) infinite;
     }
 
     .hero[data-role-paused='true'] .role-caret,
-    .hero[data-document-hidden='true'] [data-hero-enter],
-    .hero[data-document-hidden='true'] .hero-scroll :global(svg) {
+    .hero[data-document-hidden='true'] [data-hero-enter] {
       animation-play-state: paused;
     }
 
-    .hero-scroll :global(svg) {
-      animation: scroll-cue 1600ms 1500ms ease-in-out 3;
-    }
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -334,12 +303,7 @@ import IhsgChart from '../ui/IhsgChart.astro';
 
   @keyframes hero-arrive {
     from { opacity: 0; transform: translateY(0.6rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes scroll-cue {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(0.3rem); }
+    to { opacity: 1; transform: none; }
   }
 
   @keyframes caret-blink {

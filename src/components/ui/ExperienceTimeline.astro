@@ -1,0 +1,82 @@
+---
+import { type ExperienceAffiliation, type ExperienceEntry, type ExperienceTimeline } from '../../data/experience';
+
+interface Props { timeline: ExperienceTimeline }
+const { timeline } = Astro.props;
+const headingId = `experience-${timeline.id}-title`;
+const monthFormatter = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatMonth = (value: string) => monthFormatter.format(new Date(`${value}-01T00:00:00Z`));
+const roleListFormatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+const affiliationsFor = (entry: Exclude<ExperienceEntry, { titleKind: 'group' }>): readonly ExperienceAffiliation[] => {
+  if (entry.affiliations) return entry.affiliations;
+  return [{ id: entry.id, organization: entry.organization, period: entry.period }];
+};
+---
+
+<section class="timeline" aria-labelledby={headingId} data-timeline={timeline.id}>
+  <header class="timeline-heading" data-experience-group>
+    <h3 id={headingId}>{timeline.heading}</h3>
+  </header>
+  <ol class="timeline-list" role="list">
+    {timeline.entries.map((entry, index) => (
+      <li class="timeline-entry" data-experience-group data-experience-entry={entry.id} style={`--entry-delay: ${Math.min(index, 1) * 160}ms`}>
+        <span class="timeline-node" aria-hidden="true"><span class="timeline-dot"></span></span>
+        <div class="timeline-entry-reveal">
+          <article class="timeline-content" aria-labelledby={`experience-${entry.id}-title`}>
+            <h4 id={`experience-${entry.id}-title`}>{entry.title}</h4>
+            {entry.titleKind !== 'group' && entry.arrangement && <p class="timeline-arrangement">{entry.arrangement}</p>}
+            {entry.roles ? (
+              <p class="timeline-supporting-roles">
+                {roleListFormatter.format(entry.roles.map((role) => role.titleLabel ?? role.title))}.
+              </p>
+            ) : (
+              <div class="timeline-affiliations">
+                {affiliationsFor(entry).map((affiliation) => (
+                  <div class="timeline-affiliation" data-experience-affiliation={affiliation.id}>
+                    <p class="timeline-organization">{affiliation.organization}</p>
+                    {affiliation.period && (
+                      <p class="timeline-period">
+                        {'years' in affiliation.period ? affiliation.period.years : <>
+                        <time datetime={affiliation.period.start}>{formatMonth(affiliation.period.start)}</time>
+                        {' – '}
+                        <time datetime={affiliation.period.end}>{formatMonth(affiliation.period.end)}</time>
+                        </>}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline { min-width: 0; }
+  .timeline-heading { margin-bottom: var(--space-6); }
+  h3 { margin: 0; font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 550; line-height: 1.4; letter-spacing: -0.025em; }
+  .timeline-list { --timeline-axis: 0.5rem; --timeline-node-size: 0.625rem; --timeline-node-center: calc(0.5rem + var(--timeline-node-size) / 2); position: relative; margin: 0; padding: 0; list-style: none; }
+  .timeline-list::before { content: ''; position: absolute; top: var(--timeline-node-center); bottom: 0.6rem; left: calc(var(--timeline-axis) - 0.5px); width: 1px; background: var(--border-default); pointer-events: none; }
+  .timeline-entry { position: relative; min-width: 0; padding: 0 0 clamp(1.5rem, 3vw, 2rem) 1.75rem; }
+  .timeline-entry:last-child { padding-bottom: 0; }
+  .timeline-node { position: absolute; z-index: 1; top: 0.5rem; left: calc(var(--timeline-axis) - var(--timeline-node-size) / 2); width: var(--timeline-node-size); height: var(--timeline-node-size); }
+  .timeline-dot { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--accent-primary); }
+  .timeline-content { min-width: 0; padding-left: var(--space-3); }
+  h4 { margin: 0 0 var(--space-1); color: var(--text-primary); font-size: 1.0625rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.015em; overflow-wrap: break-word; text-wrap: balance; }
+  .timeline-organization { color: var(--text-secondary); font-size: 0.875rem; font-weight: 550; line-height: 1.65; }
+  .timeline-arrangement { margin-bottom: var(--space-1); color: var(--text-muted); font-size: 0.8125rem; line-height: 1.65; }
+  .timeline-affiliation + .timeline-affiliation { margin-top: var(--space-1); }
+  .timeline-period { margin-top: var(--space-1); color: var(--text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; line-height: 1.7; }
+  .timeline-supporting-roles { margin-top: var(--space-2); color: var(--text-secondary); font-size: 0.875rem; font-weight: 550; line-height: 1.65; overflow-wrap: break-word; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-heading[data-revealed='pending'] > h3 { opacity: 0; transform: translateY(1rem); }
+    .timeline-entry[data-revealed='pending'] > .timeline-entry-reveal { opacity: 0; transform: translateY(1rem); }
+    .timeline-heading[data-revealed='true'] > h3 { animation: timeline-text-arrive 700ms var(--ease-standard) both; }
+    .timeline-entry[data-revealed='true'] > .timeline-entry-reveal { animation: timeline-text-arrive 650ms calc(120ms + var(--entry-delay)) var(--ease-standard) both; }
+  }
+  @keyframes timeline-text-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+</style>

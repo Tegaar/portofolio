@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import WorkOverviewLayout from '../../layouts/WorkOverviewLayout.astro';
+import { selectedWork, type FinancialProject } from '../../data/projects';
+
+export const getStaticPaths = (() => selectedWork.projects.map((work) => ({
+  params: { slug: work.slug },
+  props: { work },
+}))) satisfies GetStaticPaths;
+
+interface Props { work: FinancialProject }
+const { work } = Astro.props;
+---
+
+<WorkOverviewLayout work={work} />

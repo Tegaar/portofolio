@@ -8,7 +8,6 @@ export const ihsgMarket = {
   sourceUrl: 'https://www.tradingview.com/symbols/IDX-COMPOSITE/',
   widgetScriptUrl:
     'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js',
-  dataLabel: 'End-of-day data · Not real-time',
   verification: {
     checkedAt: '2026-11-17',
     widgetMarketsUrl: 'https://www.tradingview.com/widget-docs/markets/asia-pacific/',

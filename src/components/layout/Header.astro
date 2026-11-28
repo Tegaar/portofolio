@@ -1,9 +1,9 @@
 ---
-import { navigationItems, siteIdentity } from '../../data/site';
+import { navigationItems, sectionIds, siteIdentity } from '../../data/site';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container header-content">
     <a class="brand" href={siteIdentity.homePath} aria-label={`${siteIdentity.brand} — home`}>
       {siteIdentity.brand}<span class="brand-dot" aria-hidden="true"></span>
@@ -16,7 +16,8 @@ import ThemeToggle from './ThemeToggle.astro';
               <a
                 class="navigation-link"
                 href={item.href}
-                aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+                data-nav-section={item.sectionId}
+                aria-current={Astro.url.pathname === siteIdentity.homePath && item.sectionId === sectionIds.home ? 'location' : undefined}
               >
                 {item.label}
               </a>
@@ -28,6 +29,12 @@ import ThemeToggle from './ThemeToggle.astro';
     </div>
   </div>
 </header>
+
+<script>
+  import { initializeSectionNavigation } from '../../lib/section-navigation';
+
+  initializeSectionNavigation();
+</script>
 
 <style>
   .site-header {
@@ -108,7 +115,7 @@ import ThemeToggle from './ThemeToggle.astro';
       border-color var(--duration-fast) var(--ease-standard);
   }
 
-  .navigation-link[aria-current='page'] {
+  .navigation-link[aria-current='location'] {
     border-bottom-color: var(--accent-primary);
     color: var(--text-primary);
   }
@@ -119,9 +126,30 @@ import ThemeToggle from './ThemeToggle.astro';
     }
   }
 
-  @media (max-width: 30rem) {
+  @media (max-width: 56rem) {
+    .header-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: var(--space-1);
+    }
+
     .header-actions {
-      gap: var(--space-2);
+      display: contents;
+    }
+
+    .header-actions nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .navigation-list {
+      justify-content: center;
+      gap: var(--space-1);
+      flex-wrap: wrap;
+    }
+
+    .navigation-link {
+      padding-inline: 0.375rem;
     }
   }
 </style>

@@ -70,15 +70,14 @@ Review contrast, emphasis hierarchy and the actual visual output before finalizi
 Ordered sections:
 
 1. Navbar (global)
-2. Hero
-3. Indonesia Economic Snapshot (directly below hero)
-4. About Me
-5. Education / My Academic Journey
-6. Experience & Involvement
-7. Selected Financial Work
-8. Skills & Professional Development
-9. Contact
-10. Footer
+2. Hero opening composition: introduction/IHSG top row, Economic Snapshot cards directly below in the same container
+3. About Me
+4. Education / My Academic Journey
+5. Experience & Involvement
+6. Selected Financial Work
+7. Skills & Professional Development
+8. Contact
+9. Footer
 
 Use human-readable IDs such as `#about`, `#education`, `#experience`, `#projects`, `#skills`, and `#contact`; smooth-scrolling anchors should account for fixed/sticky navbar height.
 
@@ -87,6 +86,7 @@ Use human-readable IDs such as `#about`, `#education`, `#experience`, `#projects
 - `/projects/garudafood/` — Financial Analysis, PT Garudafood Putra Putri Jaya Tbk (2018–2025).
 - `/projects/estika/` — Financial Analysis, PT Estika Tata Tiara Tbk (pre/post IPO analysis; historical scope must match verified project files).
 - `/research/firm-value-esg/` — Undergraduate research detail.
+- `/projects/other/` — Additional projects and academic publications collection; unconfirmed development slots remain clearly labeled and noindex.
 - `/404` fallback or Astro-compatible not-found page.
 
 Details may use a shared project-case-study layout, but each requires authentic individual data and visuals. Define actual URL slugs in data rather than repeating hard-coded URLs in components.
@@ -106,13 +106,15 @@ Details may use a shared project-case-study layout, but each requires authentic 
 - **Left:** authentic headline along the lines of “Hello, I'm Tegar. Finance Graduate & Aspiring Financial Analyst.” Short personal support copy, CTA **View Projects**, secondary CTA **Download CV**.
 - **Right:** visually integrated **IHSG / IDX Composite** market chart, ideally an official or reputable embedded provider widget (TradingView is a candidate).
 - Verify correct market symbol, provider attribution, latency/realtime/delayed claim and embed reliability before publishing. If embedding is unavailable, use a clearly labeled non-fabricated fallback; **never generate fake market trajectories**.
-- Ambient finance-themed background, polished intro animation, concise scroll indicator.
+- Ambient finance-themed background and polished intro animation. No separate `Market context` text/down-arrow navigation beneath the Hero CTAs.
 - Mobile layout: readable headline before non-essential visual effects; chart should not crowd primary CTA or cause excessive page weight. Lazy-load eligible embeds.
 - Do not use ornamental counters pretending to be real accomplishments.
 
 ### 5.3 Indonesia Economic Snapshot
 
-Place **immediately under Hero**. Display exactly **four compact indicator cards** in one row on desktop; enable accessible horizontal swipe/scroll on narrow devices.
+Integrate **inside the same opening Hero composition**, immediately below the introduction/IHSG top row, using one shared container. Display exactly **four compact indicator cards** in one row on desktop; retain two columns on tablet and accessible horizontal swipe/scroll on narrow devices.
+
+**Owner-approved layout amendment — 17 November 2026:** No visible Snapshot heading, subtitle, badge or replacement label. Use normal grid/flex flow with approximately **16–24px** between the Hero row and cards on desktop, **12–20px** on mobile. Cards span the opening container width with shared alignment; no separate section spacing, negative margins, zoom or scaling tricks. Name the card region accessibly without adding visible layout height. Preserve the approved card content/styling and Hero interactions, with no tracking spotlight on the economic cards.
 
 1. **BI-Rate** — Bank Indonesia policy interest rate.
 2. **USD/IDR JISDOR** — Bank Indonesia reference exchange rate.
@@ -126,7 +128,7 @@ Each card has **four visual text rows**:
 3. Source.
 4. `Data as of: <date>`.
 
-A secondary info affordance can show the precise comparison period, `Last checked`, units, methodology, or freshness; do not overcrowd the default card.
+Cards contain only the four visual rows above: no information buttons, disclosure panels, additional metadata rows, explanatory paragraphs or charts. Retain comparison periods and verification metadata in centralized data; preserve accessible textual direction equivalents.
 
 **Semantics:** positive/negative direction represents a numeric increase/decrease, not automatically a favorable/unfavorable economic development. Use `pp` for percentage-point interest/inflation comparisons as applicable, points for IKK index changes, and correct IDR/FX notation for JISDOR. Never compare incomparable units. Provide textual direction for color-blind users.
 
@@ -189,7 +191,9 @@ No unapproved client names, valuation documents, non-public assignments, or conf
 
 ### 5.7 Selected Financial Work
 
-Two featured visual cards plus one secondary research card:
+**Owner-approved M5A layout amendment — 18 November 2026:** Use two rows. The first contains the two prominent financial project cards. The second contains the compact Undergraduate Research card on the left (approximately 70%) and a minimal Other Projects navigation card on the right (approximately 30%), with matching visual heights. Relax the ratio on tablets; on mobile stack the financial cards, then Research, then Other Projects. Preserve approved Sapphire styling, typography and restrained interactions; no fixed-height layout hacks.
+
+Main financial card headings use one semantic heading with two block spans: **Financial Statement Analysis**, then the full company name. Keep approved periods, descriptions, tags and destinations. Until authentic screenshots arrive, owner-approved illustrative local SVG covers are allowed under `public/images/projects/`, visibly identified within the artwork and referenced centrally. Future dashboard screenshots must use real image elements without decorative HTML text overlays; preserve complete chart information with contained, responsive 16:10 previews.
 
 **A. PT Garudafood Putra Putri Jaya Tbk (GOOD)**
 
@@ -209,6 +213,14 @@ Two featured visual cards plus one secondary research card:
 
 - Research topic: the impact of **DER, Capital Expenditure, Profitability (ROA), and ESG Score** on firm value for Indonesian public companies, **2021–2024**.
 - A research-specific detail page; do not style this as a third commercial/dashboard product.
+
+**D. Other Projects** (compact navigation card and collection)
+
+- Homepage card contains only a small relevant icon, **Other Projects**, and **Explore Projects** with an arrow; links to `/projects/other`.
+- Collection heading: **Other Projects**. Supporting text: **Additional work, academic publications, and professional projects.** Use the existing shared layout/theme/Navbar and a return link to `/#projects`.
+- Prepare up to six items in three desktop columns, two tablet columns and one mobile column. Each supports a local cover, title, category/publisher, short description and optional functional link. Store replaceable assets under `public/images/other-projects/` and document replacement in `public/images/README.md`.
+- Projects and publications share a typed collection; journal/publisher/date/accreditation/DOI/official URL fields are optional and may be populated only with confirmed information. Never invent publication claims or links.
+- Six is capacity, not a claim of six completed works. Current neutral development slots must remain visibly labeled **Layout placeholder / Content Pending**, with no fake actions. A placeholder-only collection is **noindex** and a production-release blocker until authentic approved content replaces/removes the demo slots.
 
 **Detail-page framework:** breadcrumb/back navigation, clear title and metadata, short overview/objective, dataset/source/scope, methodology, selected real visualizations, **3–5 validated insights where justified**, limitations, and conclusion. No unverified statistical values or fabricated dashboards. Distinguish public annual-report data from private licensed Refinitiv/LSEG extracts and respect redistribution permissions.
 
@@ -236,7 +248,7 @@ Animate tab panel transitions subtly; accessible keyboard operation, focus visib
 - Secondary links: **LinkedIn, GitHub, Download CV**.
 - Contact URLs and CV asset must be supplied and validated; absent links must not point to made-up addresses or `#` placeholders that appear functional.
 
-**Cinematic contact finale:** tasteful sapphire-toned Aurora + constellation dots/connecting lines; one short celebratory light burst **upon initial arrival**, then settle into a subtle ambience. Avoid repetitive blasts. Respect reduced-motion and battery/performance considerations. Keep text and CTAs readable.
+**Cinematic contact finale:** owner-approved **Market Pulse** replaces the former constellation: fixed abstract Sapphire market-line artwork with a restrained traveling segment, faint grid and predetermined decorative volume bars, supported by Aurora atmosphere. This is illustrative financial artwork, not market data; no prices, tickers, axes, returns or financial claims. Fine-pointer interaction adds a soft cursor spotlight and localized nearest-line illumination; keep geometry stable and the text/CTA composition unchanged. Retain one short soft light burst **upon initial arrival**, without repetitive blasts. Pause unnecessary motion offscreen/hidden; reduced motion keeps polished static artwork. Keep text and CTAs readable and avoid heavy rendering dependencies.
 
 **Footer:** small TEGAR wordmark, short understated tagline, quick navigation links, dynamic copyright year and back-to-top.
 

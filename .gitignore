@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private owner-supplied originals; only reviewed web derivatives belong in assets.
+/file-saya/

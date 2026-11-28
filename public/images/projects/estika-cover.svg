@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Estika Tata Tiara — illustrative cover</title>
+  <desc id="description">Original Sapphire circular artwork for the 2016–2025 pre-IPO and post-IPO financial study. Not a dashboard or financial finding.</desc>
+  <defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#080e1c"/><stop offset="1" stop-color="#17253f"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <g fill="none" stroke="#4d86f7" stroke-opacity=".24" stroke-width="3">
+    <circle cx="1530" cy="700" r="485" fill="#4d86f7" fill-opacity=".035"/>
+    <circle cx="1530" cy="700" r="349"/>
+    <circle cx="1530" cy="700" r="213"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="84" y="140" fill="#bcc9df" font-size="36" font-weight="600" letter-spacing="5">FINANCIAL STUDY</text>
+    <rect x="1130" y="84" width="386" height="74" rx="37" fill="#101a2c" stroke="#2a3952" stroke-width="3"/>
+    <text x="1323" y="132" text-anchor="middle" fill="#bcc9df" font-size="36">Illustrative cover</text>
+    <text x="84" y="555" fill="#f3f6ff" font-size="116" font-weight="550" letter-spacing="-3">Estika Tata Tiara</text>
+    <text x="84" y="908" fill="#4d86f7" font-size="44" font-weight="600">2016–2025</text>
+    <text x="1516" y="908" text-anchor="end" fill="#bcc9df" font-size="34">Before &amp; after IPO</text>
+  </g>
+</svg>

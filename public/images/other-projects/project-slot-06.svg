@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">Project Slot 06 — layout placeholder</title>
+  <desc id="description">Original neutral cover for an unconfirmed content slot. Not a completed project, publication or result.</desc>
+  <defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#14223a"/><stop offset="1" stop-color="#080e1c"/></linearGradient></defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <g fill="none" stroke="#4d86f7" stroke-opacity=".2" stroke-width="2">
+    <rect x="850" y="160" width="420" height="420" rx="56"/>
+    <rect x="900" y="210" width="320" height="320" rx="40"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="64" y="110" fill="#91a3be" font-size="28" letter-spacing="4">LAYOUT PLACEHOLDER</text>
+    <text x="64" y="410" fill="#f3f6ff" font-size="80" font-weight="550" letter-spacing="-2">Project Slot 06</text>
+    <text x="64" y="668" fill="#4d86f7" font-size="30" font-weight="600" letter-spacing="3">CONTENT PENDING</text>
+  </g>
+</svg>

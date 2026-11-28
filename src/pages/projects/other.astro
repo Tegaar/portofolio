@@ -1,0 +1,58 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollectionProjectCard from '../../components/ui/CollectionProjectCard.astro';
+import { otherProjects, type OtherWorkItem } from '../../data/projects';
+import { sectionLinks, siteIdentity } from '../../data/site';
+
+const placeholderOnly = otherProjects.items.every((entry: OtherWorkItem) => entry.status === 'placeholder');
+---
+
+<BaseLayout title={`${otherProjects.heading} | ${siteIdentity.brand}`} description={otherProjects.description} noindex={placeholderOnly}>
+  <section class="container other-projects" aria-labelledby="other-projects-title" data-other-projects>
+    <a class="back-link" href={sectionLinks.projects}><ArrowLeft size={17} aria-hidden="true" /> Back to Selected Financial Work</a>
+    <header class="collection-heading" data-other-work-reveal>
+      <div>
+        <h1 id="other-projects-title">{otherProjects.heading}</h1>
+        <p class="collection-introduction">{otherProjects.description}</p>
+      </div>
+    </header>
+    <div class="collection-grid">
+      {otherProjects.items.map((entry, index) => (
+        <div class="collection-reveal" data-other-work-reveal style={`--collection-delay: ${Math.min(index % 3, 1) * 140}ms`}>
+          <CollectionProjectCard entry={entry} />
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+
+  const section = document.querySelector<HTMLElement>('[data-other-projects]');
+  if (section) initializeScrollReveal(section, '[data-other-work-reveal]', { stateKey: 'revealed', threshold: 0.15 });
+</script>
+
+<style>
+  .other-projects { max-width: 68rem; padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 6rem); }
+  .back-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-size); margin-bottom: var(--space-8); font-size: 0.875rem; font-weight: 550; text-decoration: none; }
+  .back-link :global(svg) { flex: none; }
+  .collection-heading { margin-bottom: var(--space-6); }
+  h1 { margin: 0 0 var(--space-4); color: var(--accent-primary); font-size: clamp(1.875rem, 4.8vw, 3.25rem); line-height: 1.18; letter-spacing: -0.035em; }
+  .collection-introduction { color: var(--text-secondary); font-size: var(--text-lead); }
+  .collection-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: var(--space-6); }
+  .collection-reveal { min-width: 0; }
+  @media (min-width: 40rem) {
+    .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .collection-heading[data-revealed='pending'] > div, .collection-reveal[data-revealed='pending'] > :global(article) { opacity: 0; transform: translateY(1rem); }
+    .collection-heading[data-revealed='true'] > div { animation: collection-arrive 700ms var(--ease-standard) both; }
+    .collection-reveal[data-revealed='true'] > :global(article) { animation: collection-arrive 650ms var(--collection-delay, 0ms) var(--ease-standard) both; }
+  }
+  @keyframes collection-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+</style>

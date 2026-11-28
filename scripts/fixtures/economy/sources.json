@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-11-28T15:25:59.454Z",
+  "note": "Authentic BI excerpts; no fabricated observations. ZIP fixtures remove unrelated worksheets, document properties, author paths, drawings and external links. They retain original headline XML values/headers/styles and shared strings. Synthetic examples are labeled only in tests.",
+  "tables": [
+    {
+      "id": "bi-rate",
+      "url": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+      "originalSha256": "f2bff7bb8dbc451914fcac0396d3fa1ef8fe699228bcf607de8d50244028c34d",
+      "expected": {
+        "currentValue": 6,
+        "previousValue": 5.75,
+        "observationPeriod": {
+          "kind": "date",
+          "iso": "2026-11-18"
+        },
+        "comparisonPeriod": {
+          "kind": "date",
+          "iso": "2026-10-21"
+        },
+        "publishedAt": "2026-11-18",
+        "sourceUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+        "retrievalUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx"
+      }
+    },
+    {
+      "id": "jisdor",
+      "url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
+      "originalSha256": "d65dd65f423e0a167ad2e480d2787e8d4e02c44021172255d7aac71dbb68c5ce",
+      "expected": {
+        "currentValue": 18375,
+        "previousValue": 18390,
+        "observationPeriod": {
+          "kind": "date",
+          "iso": "2026-11-27"
+        },
+        "comparisonPeriod": {
+          "kind": "date",
+          "iso": "2026-11-26"
+        },
+        "publishedAt": "2026-11-27",
+        "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
+        "retrievalUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx"
+      }
+    }
+  ],
+  "ikk": [
+    {
+      "period": "2026-10",
+      "url": "https://www.bi.go.id/id/publikasi/laporan/Documents/Data-Series-SK-Oktober-2026.zip",
+      "fixture": "ikk-2026-10.zip",
+      "originalSha256": "0bff125379cd5b0f8290f037f285e60bccfdcafb06227187cf6248c9c58390d2",
+      "fixtureSha256": "2510b21050877df319ec7c0392fa79ac4b93551e46c18c178c01e9f6d5bbed86",
+      "expected": {
+        "currentValue": 119.9,
+        "previousValue": 118.1,
+        "observationPeriod": {
+          "kind": "month",
+          "iso": "2026-10"
+        },
+        "comparisonPeriod": {
+          "kind": "month",
+          "iso": "2026-09"
+        }
+      }
+    },
+    {
+      "period": "2026-09",
+      "url": "https://www.bi.go.id/id/publikasi/laporan/Documents/SK-September-2026.zip",
+      "fixture": "ikk-2026-09.zip",
+      "originalSha256": "127c082645256271b0ae4aa5db47093960415ab18c73ea28a1e7a616968690ee",
+      "fixtureSha256": "c91e293d04eac2e60b4feb85254ec5f2f41a3e16d55aa1588145000947153440",
+      "expected": {
+        "currentValue": 118.1,
+        "previousValue": 118.5,
+        "observationPeriod": {
+          "kind": "month",
+          "iso": "2026-09"
+        },
+        "comparisonPeriod": {
+          "kind": "month",
+          "iso": "2026-08"
+        }
+      }
+    },
+    {
+      "period": "2026-01",
+      "url": "https://www.bi.go.id/id/publikasi/laporan/Documents/Data-Series-SK-Januari-2026.zip",
+      "fixture": "ikk-2026-01.zip",
+      "originalSha256": "470a8c768df403fc685e2e477eee17d00b7cdc3504f2cc3a43cf221f409c952e",
+      "fixtureSha256": "cf5c4658617e7bd0745ddaf74c224b5da369129093ff26927aa733f31910fe7c",
+      "expected": {
+        "currentValue": 127,
+        "previousValue": 123.5,
+        "observationPeriod": {
+          "kind": "month",
+          "iso": "2026-01"
+        },
+        "comparisonPeriod": {
+          "kind": "month",
+          "iso": "2025-12"
+        }
+      }
+    }
+  ]
+}

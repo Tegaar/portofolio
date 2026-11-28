@@ -1,0 +1,112 @@
+---
+import DevelopmentCard from '../ui/DevelopmentCard.astro';
+import { professionalDevelopment as development } from '../../data/professional-development';
+import { sectionIds } from '../../data/site';
+---
+
+<section class="professional-development" id={sectionIds.skills} aria-labelledby="skills-title" data-development data-default-tab={development.defaultTab}>
+  <div class="container development-container">
+    <header class="development-heading" data-development-reveal>
+      <div class="development-heading-content">
+        <h2 id="skills-title">{development.heading}</h2>
+        <p>{development.description}</p>
+      </div>
+    </header>
+    <script is:inline>
+      (() => {
+        const section = document.currentScript?.closest('[data-development]');
+        if (!section) return;
+        section.dataset.tabsPreparing = 'true';
+        // If enhancement fails, restore the readable static sections, not inert tabs.
+        setTimeout(() => {
+          if (section.dataset.tabsReady !== 'true') {
+            delete section.dataset.tabsPreparing;
+            section.dataset.tabsFallback = 'true';
+          }
+        }, 4000);
+      })();
+    </script>
+    <div class="development-tab-reveal" data-development-reveal>
+      <div class="development-tab-bar" role="group" aria-label={development.tabsLabel} data-development-controls hidden>
+        {development.tabs.map((tab) => (
+          <button class="development-tab" type="button" id={`development-tab-${tab.id}`} aria-controls={`development-panel-${tab.id}`} data-development-tab={tab.id}>{tab.label}</button>
+        ))}
+      </div>
+    </div>
+    <div class="development-body" data-development-reveal>
+      <div class="development-viewport" data-development-viewport>
+        {development.tabs.map((tab) => (
+          <section class="development-panel" id={`development-panel-${tab.id}`} aria-labelledby={`development-panel-${tab.id}-title`} data-development-panel={tab.id} data-default-panel={tab.id === development.defaultTab ? '' : undefined}>
+            <h3 class="panel-heading" id={`development-panel-${tab.id}-title`}>{tab.label}</h3>
+            {tab.id === 'skills' && <ul class="skill-tags" role="list">{development.skills.map((skill) => <li>{skill}</li>)}</ul>}
+            {tab.id === 'courses' && (
+              <div class:list={['development-grid', 'course-grid', { 'has-four-courses': development.courses.length >= 4 }]}>
+                {development.courses.map((item) => <DevelopmentCard item={item} />)}
+              </div>
+            )}
+            {tab.id === 'certifications' && <div class="development-grid certifications-grid">{development.certifications.map((item) => <DevelopmentCard item={item} />)}</div>}
+            {tab.id === 'awards' && <div class="development-grid awards-grid">{development.awards.map((item) => <DevelopmentCard item={item} />)}</div>}
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeDevelopmentTabs } from '../../lib/development-tabs';
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+
+  document.querySelectorAll<HTMLElement>('[data-development]').forEach((section) => {
+    initializeDevelopmentTabs(section);
+    if (section.dataset.tabsReady === 'true') {
+      initializeScrollReveal(section, '[data-development-reveal]', { stateKey: 'revealed', threshold: 0.15 });
+    }
+  });
+</script>
+
+<style>
+  .professional-development { padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--border-default); }
+  .development-container { max-width: 68rem; }
+  .development-heading { margin-bottom: var(--space-8); }
+  h2 { margin: 0; color: var(--accent-primary); font-size: clamp(1.75rem, 3.1vw, 2.25rem); font-weight: 550; line-height: 1.22; letter-spacing: -0.035em; }
+  .development-heading p { max-width: 42rem; margin-top: var(--space-3); color: var(--text-secondary); font-size: 0.875rem; line-height: 1.75; }
+  .development-tab-bar { display: flex; align-items: stretch; gap: var(--space-2); border-bottom: 1px solid var(--border-default); }
+  .development-tab { min-width: 0; min-height: var(--control-size); padding: var(--space-3) var(--space-4); border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.875rem; font-weight: 550; cursor: pointer; transition: color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard); }
+  .development-tab[aria-pressed='true'] { border-bottom-color: var(--accent-primary); color: var(--accent-primary); }
+  .development-viewport, .development-panel { min-width: 0; }
+  .development-panel + .development-panel { margin-top: var(--space-8); }
+  .panel-heading { margin: 0 0 var(--space-6); font-size: 1.25rem; font-weight: 550; }
+  .professional-development[data-tabs-preparing] .development-tab-reveal, .professional-development[data-tabs-ready] .development-tab-reveal { min-height: 3.5rem; margin-bottom: var(--space-6); }
+  .professional-development[data-tabs-preparing] [data-development-panel]:not([data-default-panel]) { display: none; }
+  .professional-development[data-tabs-ready] .development-panel { margin-top: 0; }
+  .professional-development[data-tabs-preparing] .panel-heading, .professional-development[data-tabs-ready] .panel-heading { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+  .skill-tags li { max-width: 100%; padding: 0.5rem 0.875rem; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-secondary); font-size: 0.875rem; line-height: 1.5; overflow-wrap: break-word; transition: border-color var(--duration-normal) var(--ease-standard), color var(--duration-normal) var(--ease-standard); }
+  .development-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: var(--space-6); }
+  @media (min-width: 40rem) {
+    .development-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 60rem) {
+    .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .course-grid.has-four-courses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .awards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 30rem) {
+    .development-tab-bar { gap: var(--space-1); }
+    .development-tab { padding-inline: var(--space-2); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .development-tab:hover { color: var(--accent-hover); }
+    .skill-tags li:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .development-heading[data-revealed='pending'] > div, .development-tab-reveal[data-revealed='pending'] > div, .development-body[data-revealed='pending'] > div { opacity: 0; transform: translateY(1rem); }
+    .development-heading[data-revealed='true'] > div { animation: development-arrive 700ms var(--ease-standard) both; }
+    .development-tab-reveal[data-revealed='true'] > div { animation: development-arrive 650ms 100ms var(--ease-standard) both; }
+    .development-body[data-revealed='true'] > div { animation: development-arrive 650ms 200ms var(--ease-standard) both; }
+  }
+  @keyframes development-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+</style>

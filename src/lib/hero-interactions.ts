@@ -116,8 +116,9 @@ function initializeSpotlight(hero: HTMLElement) {
   const moveLight = (event: PointerEvent) => {
     // Cross-origin iframe movement cannot be tracked from the parent page.
     // Clear at the iframe boundary rather than adding an input-blocking layer.
+    // Economic cards share the composition without activating pointer tracking.
     const target = event.target as Element | null;
-    if (!enabled || event.pointerType === 'touch' || target?.tagName === 'IFRAME') {
+    if (!enabled || event.pointerType === 'touch' || target?.tagName === 'IFRAME' || target?.closest('[data-economic-snapshot]')) {
       clearLight();
       return;
     }

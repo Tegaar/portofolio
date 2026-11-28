@@ -1,0 +1,125 @@
+---
+import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react';
+import type { EconomicIndicator } from '../../data/economy/types';
+import { presentEconomicIndicator } from '../../lib/economy';
+
+interface Props { indicator: EconomicIndicator }
+const { indicator } = Astro.props;
+const display = presentEconomicIndicator(indicator);
+const DirectionIcon = display.change?.direction === 'up' ? ArrowUp : display.change?.direction === 'down' ? ArrowDown : ArrowRight;
+---
+
+<article class="indicator-card" aria-labelledby={`indicator-${indicator.id}`} data-snapshot-card data-indicator={indicator.id}>
+  <h3 id={`indicator-${indicator.id}`}>{indicator.title}</h3>
+  <p class:list={['indicator-reading', { 'indicator-reading--unavailable': !display.available }]}>
+    <span class="indicator-value">{display.value}<span class="visually-hidden">{display.available && indicator.unit === 'idr-per-usd' ? ' per USD' : ''}</span></span>
+    {display.change && (
+      <span class="indicator-change" data-direction={display.change.direction}>
+        <span class="visually-hidden">{display.change.accessibleLabel}</span>
+        <DirectionIcon size={14} strokeWidth={1.8} aria-hidden="true" />
+        <span aria-hidden="true">{display.change.label}</span>
+      </span>
+    )}
+  </p>
+  <p class="indicator-source">Source: {display.sourceUrl ? (
+    <a href={display.sourceUrl} target="_blank" rel="noopener noreferrer" title={indicator.sourceNote}>{indicator.sourceName}<span class="visually-hidden"> (opens in a new tab)</span></a>
+  ) : <span>{indicator.sourceName}</span>}</p>
+  <p class="indicator-date">Data as of: {display.available ? <time datetime={indicator.observationPeriod.iso}>{display.observation}</time> : 'Unavailable'}{display.available && indicator.status === 'stale' && <span> · Update pending</span>}</p>
+
+</article>
+
+<style>
+  .indicator-card {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    min-height: 2.9em;
+    margin: 0 0 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 550;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .indicator-reading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.625rem;
+    min-height: 2.25rem;
+    margin-bottom: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .indicator-value {
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .indicator-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .indicator-change[data-direction='up'] { color: #6bd4a5; }
+  .indicator-change[data-direction='down'] { color: #ff9b9b; }
+  :global([data-theme='light']) .indicator-change[data-direction='up'] { color: #126c46; }
+  :global([data-theme='light']) .indicator-change[data-direction='down'] { color: #b52b3a; }
+
+  .indicator-source,
+  .indicator-date {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .indicator-source { margin-bottom: 0.25rem; }
+  .indicator-source a { color: var(--text-secondary); text-decoration-color: var(--border-interactive); }
+  .indicator-source a:hover { color: var(--accent-primary); }
+  .indicator-reading--unavailable .indicator-value { font-size: 1.125rem; color: var(--text-muted); }
+
+  .indicator-card:focus-within { border-color: var(--accent-primary); }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    .indicator-card:hover { border-color: var(--border-interactive); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .indicator-card[data-revealed='pending'] { opacity: 0; transform: translateY(0.35rem); }
+    .indicator-card[data-revealed='true'] { animation: indicator-arrive 420ms var(--ease-standard) both; }
+  }
+
+  @keyframes indicator-arrive {
+    from { opacity: 0; transform: translateY(0.35rem); }
+    to { opacity: 1; transform: none; }
+  }
+</style>

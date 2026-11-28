@@ -1,0 +1,183 @@
+---
+import { Mail, MessageCircle } from 'lucide-react';
+import { contactCopy, contactLinks } from '../../data/contact';
+import { sectionIds } from '../../data/site';
+
+// Original fixed decorative artwork, not prices, returns or trading volume.
+// There is no market-data source, numerical scale or changing financial value.
+// Designed advances/pullbacks and paired histogram heights are illustrative.
+const marketProfile = [
+  [416, 46], [436, 58], [386, 88], [402, 62], [332, 126], [352, 104],
+  [364, 64], [314, 82], [282, 112], [310, 70], [326, 56], [266, 106],
+  [226, 132], [252, 92], [270, 66], [206, 118], [160, 142], [184, 100],
+] as const;
+const marketPoints = marketProfile.map(([y, volume], index) => ({ x: 33 + index * 66, y, volume }));
+const marketVertices = [{ x: 0, y: 446 }, ...marketPoints.map(({ x, y }) => ({ x, y })), { x: 1200, y: 148 }];
+const marketLine = marketVertices.map(({ x, y }, index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
+const secondaryLine = 'M0 478 L33 464 L165 480 L297 432 L429 446 L561 398 L693 420 L825 366 L957 384 L1089 340 L1200 352';
+const volumeHeights = marketProfile.flatMap(([, volume], index) => {
+  const height = Math.max(35, Math.min(110, Math.round(volume * 0.75)));
+  return [height, Math.max(35, Math.round(height * (0.7 + index % 3 * 0.08)))];
+});
+const primaryActions = [
+  { id: 'email', icon: Mail },
+  { id: 'whatsapp', icon: MessageCircle },
+] as const;
+const secondaryActions = ['linkedin', 'github', 'cv'] as const;
+---
+
+<section class="contact" id={sectionIds.contact} aria-labelledby="contact-heading" data-contact>
+  <div class="contact-atmosphere" aria-hidden="true">
+    <div class="contact-grid"></div>
+    <div class="aurora aurora-near"></div>
+    <div class="aurora aurora-far"></div>
+    <svg class="market-pulse" viewBox="0 0 1200 640" preserveAspectRatio="none" focusable="false" data-artwork="abstract">
+      <defs>
+        <linearGradient id="contact-market-area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.09" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="contact-market-focus-fade">
+          <stop offset="0" stop-color="white" />
+          <stop offset="0.4" stop-color="white" stop-opacity="0.75" />
+          <stop offset="1" stop-color="white" stop-opacity="0" />
+        </radialGradient>
+        <mask id="contact-market-focus-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="640">
+          <g data-market-focus opacity="0"><circle r="90" fill="url(#contact-market-focus-fade)" /></g>
+        </mask>
+      </defs>
+      <path class="market-area" d={`${marketLine} L1200 640 H0 Z`} fill="url(#contact-market-area)" data-market-area />
+      <path class="market-line market-secondary" d={secondaryLine} />
+      <path class="market-line market-main" d={marketLine} data-market-line data-market-points={JSON.stringify(marketVertices)} />
+      <path class="market-line market-traveller" d={marketLine} pathLength="100" data-market-traveller />
+      <path class="market-line market-proximity" d={marketLine} mask="url(#contact-market-focus-mask)" data-market-highlight />
+    </svg>
+    <div class="market-volume">
+      {volumeHeights.map((height, index) => <span class="market-bar" data-market-height={height} style={`--bar-height: ${height}px; --bar-delay: ${-index * 0.45}s`}></span>)}
+    </div>
+    <div class="contact-spotlight"></div>
+    <div class="contact-bloom"></div>
+    <div class="ratio-rain" data-ratio-rain></div>
+  </div>
+  <div class="container contact-container">
+    <div class="contact-content" data-contact-reveal data-contact-arrival>
+      <p class="eyebrow contact-eyebrow">{contactCopy.eyebrow}</p>
+      <h2 id="contact-heading">{contactCopy.heading}</h2>
+      <p class="contact-description">{contactCopy.description}</p>
+      <div class="contact-actions" role="group" aria-label="Direct contact">
+        {primaryActions.map(({ id, icon: Icon }) => {
+          const link = contactLinks[id];
+          return <a class:list={['contact-button', `contact-${id}`]} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} data-contact-action={id}><Icon size={19} aria-hidden="true" />{contactCopy.labels[id]}</a>;
+        })}
+      </div>
+      <ul class="contact-secondary" aria-label="Professional links">
+        {secondaryActions.map((id) => {
+          const link = contactLinks[id];
+          return <li><a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} data-contact-action={id}>{contactCopy.labels[id]}</a></li>;
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+  import { initializeContactFinale } from '../../lib/contact-finale';
+
+  document.querySelectorAll<HTMLElement>('[data-contact]').forEach((section) => {
+    initializeScrollReveal(section, '[data-contact-reveal]', { stateKey: 'revealed', threshold: 0.18 });
+    initializeContactFinale(section);
+  });
+</script>
+
+<style>
+  /* Shared native anchor padding already reserves header + 12px. Leave another
+     12px below the frame; min-height lets short screens/zoom grow naturally. */
+  .contact { position: relative; isolation: isolate; display: grid; align-items: center; box-sizing: border-box; overflow: hidden; min-block-size: calc(100svh - var(--sticky-header-height) - var(--space-6)); padding-block: clamp(1.5rem, 4svh, 2.75rem); background: var(--surface-page); }
+  .contact-atmosphere { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  .contact-atmosphere::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--surface-page), transparent 20%, transparent 80%, var(--surface-page)), radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--surface-page) 45%, transparent), transparent 65%); }
+  .contact-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-primary) 6%, transparent) 1px, transparent 1px); background-size: 96px 80px; }
+  .aurora { position: absolute; inset: -12% -10%; opacity: 0.75; background-repeat: no-repeat; translate: var(--aurora-x, 0px) var(--aurora-y, 0px); }
+  .aurora-near { background-image: radial-gradient(ellipse at 18% 46%, rgb(49 104 224 / 0.23), transparent 48%), radial-gradient(ellipse at 82% 40%, rgb(63 124 237 / 0.2), transparent 46%); transform: rotate(-9deg); }
+  .aurora-far { background-image: radial-gradient(ellipse at 52% 72%, rgb(54 112 223 / 0.16), transparent 51%), linear-gradient(158deg, transparent 35%, rgb(77 134 247 / 0.08) 46%, transparent 56%); transform: rotate(6deg); }
+  .contact-spotlight { position: absolute; top: 0; left: 0; width: 27.5rem; aspect-ratio: 1; pointer-events: none; background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent-primary) 22%, transparent), color-mix(in srgb, var(--accent-primary) 12%, transparent) 28%, color-mix(in srgb, var(--accent-primary) 4%, transparent) 60%, transparent); opacity: var(--spotlight-opacity, 0); transform: translate3d(var(--spotlight-x, 0px), var(--spotlight-y, 0px), 0) translate(-50%, -50%); }
+  .market-pulse { position: absolute; top: 50%; left: 0; width: 100%; height: clamp(12rem, 32vw, 26rem); transform: translateY(-50%); color: var(--accent-primary); }
+  .market-line { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .market-main { stroke-width: 1.35; opacity: 0.3; }
+  .market-secondary { stroke-width: 0.8; opacity: 0.07; }
+  .market-traveller { stroke-width: 2; stroke-dasharray: 7 100; stroke-dashoffset: 7; opacity: 0; }
+  .market-proximity { stroke-width: 2.4; opacity: 0.8; }
+  .market-volume { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; height: 110px; display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); align-items: end; gap: clamp(4px, 0.6vw, 12px); mask-image: linear-gradient(transparent, black 35%); }
+  .market-bar { display: block; height: var(--bar-height); background: var(--accent-primary); opacity: calc(0.16 + var(--bar-response, 0) * 0.08); scale: 1 calc(1 + var(--bar-response, 0) * 0.12); transform-origin: center bottom; }
+  .contact-bloom { position: absolute; top: 41%; left: 50%; width: min(52rem, 100%); aspect-ratio: 2 / 1; background: radial-gradient(ellipse, rgb(77 134 247 / 0.25), rgb(77 134 247 / 0.07) 42%, transparent 70%); opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+  .ratio-rain { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
+  .ratio-rain :global(.ratio-particle) { position: absolute; color: var(--accent-primary); font-size: 0.75rem; font-weight: 550; line-height: 1; pointer-events: none; opacity: 0; animation: ratio-fall var(--ratio-life) linear both; }
+  .contact-container { max-width: 68rem; }
+  .contact-content { max-width: 46rem; margin-inline: auto; text-align: center; }
+  .contact-eyebrow { margin-bottom: 1.25rem; }
+  h2 { margin: 0; color: var(--text-primary); font-size: clamp(3rem, 6vw, 5rem); font-weight: 550; line-height: 1.05; letter-spacing: -0.06em; }
+  .contact-description { max-width: 34rem; margin: 1.25rem auto 0; color: var(--text-secondary); font-size: clamp(1rem, 1.35vw, 1.0625rem); line-height: 1.75; text-wrap: balance; }
+  .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-top: 1.75rem; }
+  .contact-button { display: inline-flex; justify-content: center; align-items: center; gap: var(--space-3); min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 1px solid var(--accent-primary); border-radius: var(--radius-control); color: var(--text-primary); font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard); }
+  .contact-email { background: var(--accent-primary); color: var(--text-on-accent); }
+  .contact-whatsapp { background: color-mix(in srgb, var(--surface-page) 75%, transparent); border-color: var(--border-interactive); }
+  .contact-button :global(svg) { flex: none; }
+  .contact-button:active { box-shadow: inset 0 0 0 1px currentColor; }
+  .contact-secondary { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .contact-secondary a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-size); color: var(--text-secondary); font-size: 0.875rem; text-decoration: none; }
+  :global([data-theme='light']) .aurora { opacity: 0.5; }
+  :global([data-theme='light']) .contact-spotlight { opacity: calc(var(--spotlight-opacity, 0) * 0.6); }
+  :global([data-theme='light']) .market-pulse { opacity: 0.8; }
+  @media (max-width: 56rem) {
+    .contact { min-block-size: 0; padding-block: 3rem; }
+    .market-volume { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+    .market-bar:nth-child(n+19) { display: none; }
+  }
+  @media (max-width: 36rem) {
+    .contact { padding-block: 2.5rem; }
+    .contact-eyebrow { letter-spacing: 0.1em; }
+    .contact-atmosphere .aurora { opacity: 0.4; }
+    .market-pulse { opacity: 0.8; }
+    .market-secondary, .market-bar:nth-child(n+13) { display: none; }
+    .market-volume { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .contact-actions { max-width: 24rem; margin-inline: auto; }
+    .contact-button { flex: 1 1 9rem; padding-inline: 1rem; }
+    .contact-secondary { column-gap: var(--space-4); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-button:hover { border-color: var(--accent-hover); box-shadow: 0 0 22px color-mix(in srgb, var(--accent-primary) 14%, transparent); }
+    .contact-email:hover { background: var(--accent-hover); }
+    .contact-whatsapp:hover { background: var(--surface-hover); }
+    .contact-secondary a:hover { color: var(--accent-primary); }
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .contact-spotlight, .ratio-rain { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aurora-near { animation: aurora-near-drift 29s ease-in-out infinite alternate paused; }
+    .aurora-far { animation: aurora-far-drift 37s ease-in-out infinite alternate paused; }
+    .contact[data-ambient='running'] .aurora { animation-play-state: running; }
+    .market-traveller { animation: market-signal 8.5s linear infinite paused; }
+    .market-bar { animation: market-breathe 6.5s ease-in-out var(--bar-delay) infinite alternate paused; }
+    .contact[data-ambient='running'] .market-traveller, .contact[data-ambient='running'] .market-bar { animation-play-state: running; }
+    .contact[data-burst='true'] .contact-bloom { animation: contact-bloom 950ms ease-out both; }
+    .contact-content[data-revealed='pending'] > * { opacity: 0; transform: translateY(0.75rem); }
+    .contact-content[data-revealed='true'] > * { animation: contact-arrive 650ms var(--ease-standard) both; }
+    .contact-content[data-revealed='true'] h2 { animation-duration: 850ms; animation-delay: 80ms; }
+    .contact-content[data-revealed='true'] .contact-description { animation-delay: 160ms; }
+    .contact-content[data-revealed='true'] .contact-actions { animation-duration: 600ms; animation-delay: 240ms; }
+    .contact-content[data-revealed='true'] .contact-secondary { animation-duration: 550ms; animation-delay: 320ms; }
+  }
+  @keyframes aurora-near-drift { to { transform: translate3d(2%, -2%, 0) rotate(-5deg); } }
+  @keyframes aurora-far-drift { to { transform: translate3d(-2%, 2%, 0) rotate(2deg); } }
+  @keyframes market-signal { 0% { stroke-dashoffset: 7; opacity: 0; } 10%, 82% { opacity: 0.65; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+  @keyframes market-breathe { from { opacity: calc(0.13 + var(--bar-response, 0) * 0.08); transform: scaleY(0.94); } to { opacity: calc(0.2 + var(--bar-response, 0) * 0.08); transform: scaleY(1); } }
+  @keyframes contact-bloom { 0% { opacity: 0; } 45% { opacity: 0.7; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35); } }
+  @keyframes ratio-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(calc(var(--ratio-turn) * -0.35)); }
+    12% { opacity: var(--ratio-opacity); transform: translate3d(calc(var(--ratio-drift) * 0.12), calc(var(--ratio-fall) * 0.0144), 0) rotate(calc(var(--ratio-turn) * -0.1)); }
+    50% { opacity: calc(var(--ratio-opacity) * 0.8); transform: translate3d(calc(var(--ratio-drift) * 0.5), calc(var(--ratio-fall) * 0.25), 0) rotate(calc(var(--ratio-turn) * 0.4)); }
+    100% { opacity: 0; transform: translate3d(var(--ratio-drift), var(--ratio-fall), 0) rotate(var(--ratio-turn)); }
+  }
+  @keyframes contact-arrive { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: translateY(0); } }
+</style>

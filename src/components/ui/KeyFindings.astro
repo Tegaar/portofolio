@@ -1,0 +1,55 @@
+---
+import type { ThreeFindings } from '../../data/case-studies';
+
+interface Props { findings: ThreeFindings }
+const { findings } = Astro.props;
+---
+
+<section class="key-findings" aria-labelledby="key-findings-title" data-key-findings>
+  <header class="findings-heading" data-finding-reveal>
+    <div><h2 id="key-findings-title">Key Findings</h2></div>
+  </header>
+  <ol class="findings-list" role="list">
+    {findings.map((finding, index) => (
+      <li data-finding-reveal data-finding-status={finding.status} style={`--finding-delay: ${index * 100}ms`}>
+        <div class="finding-content">
+          <span class="finding-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div class="finding-copy">
+            <h3>{finding.title}</h3>
+            <p class="finding-description">{finding.description}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+
+  document.querySelectorAll<HTMLElement>('[data-key-findings]').forEach((section) => {
+    initializeScrollReveal(section, '[data-finding-reveal]', { stateKey: 'revealed', threshold: 0.15 });
+  });
+</script>
+
+<style>
+  .key-findings { margin-top: var(--space-8); }
+  .findings-heading { margin-bottom: var(--space-4); }
+  h2 { margin: 0; font-size: 1.375rem; font-weight: 550; line-height: 1.4; letter-spacing: -0.02em; }
+  .findings-list { margin: 0; padding: 0; list-style: none; }
+  li { min-width: 0; padding-block: var(--space-4); }
+  li:first-child { padding-top: 0; }
+  li:last-child { padding-bottom: 0; }
+  li + li { border-top: 1px solid var(--border-default); }
+  .finding-content { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: start; gap: var(--space-3); }
+  .finding-number { padding-top: 0.125rem; color: var(--accent-primary); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .finding-copy { min-width: 0; }
+  h3 { margin: 0 0 var(--space-1); font-size: 1.0625rem; font-weight: 550; line-height: 1.4; letter-spacing: -0.015em; overflow-wrap: break-word; }
+  .finding-description { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.75; }
+  @media (prefers-reduced-motion: no-preference) {
+    .findings-heading[data-revealed='pending'] > div, li[data-revealed='pending'] > .finding-content { opacity: 0; transform: translateY(0.75rem); }
+    .findings-heading[data-revealed='true'] > div { animation: finding-arrive 700ms var(--ease-standard) both; }
+    li[data-revealed='true'] > .finding-content { animation: finding-arrive 650ms var(--finding-delay) var(--ease-standard) both; }
+  }
+  @keyframes finding-arrive { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+</style>

@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import { Award, BookOpen, GraduationCap } from 'lucide-react';
+import { education } from '../../data/education';
+import ImagePreviewLink from '../ui/ImagePreviewLink.astro';
+import { sectionIds } from '../../data/site';
+
+const titleId = `${sectionIds.education}-title`;
+const icons = { scholarship: Award, research: BookOpen, studies: GraduationCap };
+const { photo } = education;
+---
+
+<section class="education" id={sectionIds.education} aria-labelledby={titleId} data-education>
+  <div class="container education-container">
+    <div class="academic-introduction">
+      <div class="academic-copy" data-education-group>
+        <header class="education-heading">
+          <p class="eyebrow" data-education-reveal="label">{education.label}</p>
+          <h2 id={titleId} data-education-reveal="headline">{education.university}</h2>
+        </header>
+        <div class="academic-degree">
+          <p class="degree-name" data-education-reveal="details" style="--education-delay: 220ms">{education.degree}</p>
+          <p class="academic-concentration" data-education-reveal="details" style="--education-delay: 340ms">{education.concentration}</p>
+        </div>
+        <dl class="academic-details" data-education-reveal="details" style="--education-delay: 460ms">
+          {education.details.map((detail) => (
+            <div>
+              <dt>{detail.label}</dt>
+              <dd>{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="academic-photograph" data-education-group>
+        <figure class="campus-figure" data-education-reveal="image" data-education-photo-demo={String(photo.isDemo)}>
+          <div class="campus-frame">
+            <ImagePreviewLink src={photo.image.src} alt={photo.alt} enabled={!photo.isDemo}>
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              width={1600}
+              height={1000}
+              widths={[320, 480, 640, 720, 1040]}
+              sizes="(min-width: 74rem) 520px, (min-width: 56rem) 46vw, (min-width: 48rem) 640px, 92vw"
+              format="webp"
+              quality={85}
+              loading="lazy"
+              decoding="async"
+              class="campus-image"
+            />
+            </ImagePreviewLink>
+            {photo.isDemo && <span class="campus-demo-label">DEMO PHOTO</span>}
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="academic-highlights">
+      {education.highlights.map((highlight, index) => {
+        const Icon = icons[highlight.id];
+        return (
+          <div class="academic-highlight-reveal" data-education-group>
+            <div data-education-reveal="card" style={`--education-card-delay: ${index * 120}ms`}>
+              <article class="academic-card" aria-labelledby={`education-${highlight.id}-title`}>
+                <span class="academic-card-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.6} /></span>
+                <h3 id={`education-${highlight.id}-title`}>{highlight.title}</h3>
+                <p>{highlight.description}</p>
+              </article>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initializeScrollReveal } from '../../lib/scroll-reveal';
+  import { initializeEducationSpotlight } from '../../lib/education-spotlight';
+
+  const section = document.querySelector<HTMLElement>('[data-education]');
+  if (section) initializeScrollReveal(section, '[data-education-group]', { stateKey: 'revealed', threshold: 0.15 });
+  initializeEducationSpotlight();
+</script>
+
+<style>
+  .education { position: relative; isolation: isolate; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--border-default); }
+  .education::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 24rem 18rem at var(--education-spotlight-x, 50%) var(--education-spotlight-y, 50%), color-mix(in srgb, var(--accent-primary) 6%, transparent), transparent 72%);
+    opacity: 0;
+  }
+  .education-container { max-width: 68rem; }
+  .academic-introduction { display: grid; align-items: center; gap: clamp(2rem, 4vw, 3rem); }
+  .academic-copy, .academic-photograph { min-width: 0; }
+  .academic-copy { width: fit-content; max-width: 100%; }
+  .education-heading { margin-bottom: var(--space-4); }
+  .eyebrow { margin-bottom: var(--space-3); }
+  h2 { margin: 0; max-width: 24ch; font-size: clamp(1.75rem, 3.1vw, 2.25rem); font-weight: 550; line-height: 1.22; letter-spacing: -0.035em; }
+  .academic-degree { max-width: 100%; line-height: 1.6; }
+  .degree-name { color: var(--text-primary); font-size: 1.0625rem; font-weight: 550; text-wrap: balance; }
+  .academic-concentration { margin-top: var(--space-1); color: var(--text-primary); font-size: 0.875rem; }
+  .academic-details { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin: var(--space-6) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--border-default); }
+  dt { color: var(--text-muted); font-size: 0.75rem; }
+  dd { margin: var(--space-1) 0 0; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .campus-figure { margin: 0; }
+  .campus-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border-default); border-radius: var(--radius-panel); background: var(--surface-raised); }
+  .campus-image { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .campus-demo-label { position: absolute; top: var(--space-3); left: var(--space-3); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); background: var(--surface-page); color: var(--text-primary); font-size: 0.6875rem; font-weight: 600; }
+  .academic-highlights { display: grid; gap: var(--space-4); margin-top: clamp(2rem, 4vw, 3rem); }
+  .academic-highlight-reveal, [data-education-reveal='card'] { display: flex; min-width: 0; }
+  .academic-highlight-reveal > div { width: 100%; }
+  .academic-card { width: 100%; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--border-default); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--surface-raised) 72%, var(--surface-page)); }
+  .academic-card-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--space-6); border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, var(--border-default)); border-radius: var(--radius-control); background: color-mix(in srgb, var(--accent-primary) 7%, transparent); color: var(--accent-primary); }
+  .academic-card h3 { margin: 0 0 var(--space-3); font-size: 1.0625rem; line-height: 1.45; letter-spacing: -0.015em; }
+  .academic-card p { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.8; }
+
+  @media (min-width: 48rem) {
+    .academic-highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 56rem) {
+    .academic-introduction { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (min-width: 48rem) and (max-width: 55.999rem) {
+    .academic-photograph { width: min(100%, 40rem); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .campus-frame:hover, .academic-card:hover { border-color: var(--accent-primary); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .campus-frame, .academic-card { transition: border-color 250ms var(--ease-standard), transform 250ms var(--ease-standard); }
+    .campus-image { transition: transform 700ms var(--ease-standard); }
+    [data-revealed='pending'] [data-education-reveal] { opacity: 0; }
+    [data-revealed='pending'] [data-education-reveal]:not([data-education-reveal='label']) { transform: translateY(1rem); }
+    [data-revealed='true'] [data-education-reveal='label'] { animation: education-label-arrive 450ms var(--ease-standard) both; }
+    [data-revealed='true'] [data-education-reveal='headline'] { animation: education-arrive 700ms 90ms var(--ease-standard) both; }
+    [data-revealed='true'] [data-education-reveal='details'] { animation: education-arrive 650ms var(--education-delay) var(--ease-standard) both; }
+    [data-revealed='true'] [data-education-reveal='image'] { animation: education-arrive 820ms 150ms var(--ease-standard) both; }
+    [data-revealed='true'] [data-education-reveal='card'] { animation: education-arrive 620ms var(--education-card-delay) var(--ease-standard) both; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .education::before { transition: opacity 260ms var(--ease-standard); }
+    .education[data-education-spotlight-active='true']::before { opacity: 1; }
+    .campus-frame:hover .campus-image { transform: scale(1.025); }
+    .academic-card:hover { transform: translateY(-3px); }
+  }
+  @keyframes education-label-arrive { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes education-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+</style>

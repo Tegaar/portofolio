@@ -1,0 +1,42 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import ProjectPreview from './ProjectPreview.astro';
+import PodcastPreview from './PodcastPreview.astro';
+import { getOtherWorkLink, type OtherWorkItem } from '../../data/projects';
+
+interface Props { entry: OtherWorkItem }
+const { entry } = Astro.props;
+const titleId = `other-${entry.id}-title`;
+const publication = entry.kind === 'publication' ? entry.publication : undefined;
+const subtitle = [entry.category, publication?.journalName, publication?.publisher, publication?.publishedAt].filter(Boolean).join(' · ');
+const link = getOtherWorkLink(entry);
+---
+
+<article class="collection-card" data-collection-entry={entry.id} data-content-status={entry.status} aria-labelledby={titleId}>
+  {entry.videoId ? <PodcastPreview preview={entry.preview} videoId={entry.videoId} title={entry.title} /> : <ProjectPreview preview={entry.preview} />}
+  <div class="collection-card-content">
+    <h2 id={titleId}>{entry.title}</h2>
+    {subtitle && <p class="collection-subtitle">{subtitle}</p>}
+    <p class="collection-description">{entry.description}</p>
+    {publication?.accreditation && <p class="publication-accreditation"><a href={publication.accreditation.sourceUrl}>{publication.accreditation.label}</a></p>}
+    {link && <a class="collection-action" href={link.href} target={link.href.startsWith('https://') ? '_blank' : undefined} rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{link.label ?? (entry.kind === 'publication' ? 'Read Publication' : 'View Project')} <ArrowUpRight size={17} aria-hidden="true" /></a>}
+  </div>
+</article>
+
+<style>
+  .collection-card { display: flex; flex-direction: column; min-width: 0; height: 100%; border: 1px solid var(--border-default); border-radius: var(--radius-panel); background: var(--surface-raised); transition: border-color var(--duration-normal) var(--ease-standard); }
+  .collection-card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: var(--space-6); }
+  h2 { margin: 0 0 var(--space-2); font-size: 1.125rem; font-weight: 550; line-height: 1.4; letter-spacing: -0.02em; overflow-wrap: break-word; }
+  .collection-subtitle { margin-bottom: var(--space-3); color: var(--text-muted); font-size: 0.75rem; line-height: 1.65; }
+  .collection-description { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.75; }
+  .publication-accreditation { margin-top: var(--space-3); font-size: 0.75rem; }
+  .collection-action { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-size); margin-top: auto; padding-top: var(--space-4); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+  .collection-action :global(svg) { flex: none; transition: transform var(--duration-normal) var(--ease-standard); }
+  .collection-card:focus-within { border-color: var(--accent-primary); }
+  @media (hover: hover) and (pointer: fine) {
+    .collection-card:hover { --project-preview-scale: 1.025; border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-default)); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .collection-action:hover :global(svg) { transform: translate(3px, -3px); }
+  }
+</style>

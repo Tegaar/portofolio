@@ -1,0 +1,353 @@
+{
+  "date": "2026-11-27",
+  "note": "Reviewed display derivatives only. Source files stay private; opaque masks are in rendered-source coordinates. No EXIF/GPS or face retouching.",
+  "assets": [
+    {
+      "path": "public/images/about/about-photo-01.webp",
+      "width": 1400,
+      "height": 2100,
+      "bytes": 87124,
+      "source": "file-saya/Fotoaboutme/1.JPG",
+      "crop": "Full image; orientation corrected, downsampled only",
+      "sourceSha256": "c82ddb02ef892d49ac5395b6c561efd4d8a12b92089a503e44f51b642ae6e202"
+    },
+    {
+      "path": "public/images/about/about-photo-01-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 15054,
+      "source": "file-saya/Fotoaboutme/1.JPG",
+      "crop": {
+        "left": 400,
+        "top": 1050,
+        "width": 2640,
+        "height": 3520
+      },
+      "sourceSha256": "c82ddb02ef892d49ac5395b6c561efd4d8a12b92089a503e44f51b642ae6e202"
+    },
+    {
+      "path": "public/images/about/about-photo-02.webp",
+      "width": 1400,
+      "height": 2100,
+      "bytes": 233930,
+      "source": "file-saya/Fotoaboutme/2.JPG",
+      "crop": "Full image; orientation corrected, downsampled only",
+      "sourceSha256": "41aa52b006afaff6f15a56f562df34ac654777290e3380de34be2c7a0c9d7974"
+    },
+    {
+      "path": "public/images/about/about-photo-02-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 31572,
+      "source": "file-saya/Fotoaboutme/2.JPG",
+      "crop": {
+        "left": 70,
+        "top": 400,
+        "width": 1500,
+        "height": 2000
+      },
+      "sourceSha256": "41aa52b006afaff6f15a56f562df34ac654777290e3380de34be2c7a0c9d7974"
+    },
+    {
+      "path": "public/images/about/about-photo-03.webp",
+      "width": 1400,
+      "height": 1867,
+      "bytes": 547350,
+      "source": "file-saya/Fotoaboutme/3.jpeg",
+      "crop": "Full image; orientation corrected, downsampled only",
+      "sourceSha256": "73dd3c0d34717e0a96dd7e436d945c9c39fc7c9248b49a6bb1cb129e94e13702"
+    },
+    {
+      "path": "public/images/about/about-photo-03-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 81718,
+      "source": "file-saya/Fotoaboutme/3.jpeg",
+      "crop": "Full 3:4 image",
+      "sourceSha256": "73dd3c0d34717e0a96dd7e436d945c9c39fc7c9248b49a6bb1cb129e94e13702"
+    },
+    {
+      "path": "public/images/about/about-photo-04.webp",
+      "width": 853,
+      "height": 1280,
+      "bytes": 94150,
+      "source": "file-saya/Fotoaboutme/4.jpg",
+      "crop": "Full image; orientation corrected, downsampled only",
+      "sourceSha256": "3c7f6ab8f04c52ea01bc0a00cc10a0b39321cbba757df23d788d0669334194de"
+    },
+    {
+      "path": "public/images/about/about-photo-04-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 33922,
+      "source": "file-saya/Fotoaboutme/4.jpg",
+      "crop": {
+        "left": 7,
+        "top": 120,
+        "width": 840,
+        "height": 1120
+      },
+      "sourceSha256": "3c7f6ab8f04c52ea01bc0a00cc10a0b39321cbba757df23d788d0669334194de"
+    },
+    {
+      "path": "public/images/awards/cum-laude-graduate.webp",
+      "width": 1343,
+      "height": 1900,
+      "bytes": 119894,
+      "source": "file-saya/SKL Tegar Ardiyansyah.pdf",
+      "page": 1,
+      "renderWidth": 1343,
+      "masks": [
+        [
+          250,
+          148,
+          1050,
+          72
+        ],
+        [
+          430,
+          357,
+          550,
+          50
+        ],
+        [
+          160,
+          685,
+          720,
+          50
+        ],
+        [
+          160,
+          745,
+          755,
+          55
+        ],
+        [
+          680,
+          1350,
+          520,
+          330
+        ]
+      ],
+      "sourceSha256": "4c3832f83405239e3940eb1009b68805382c2617d7b9533580a849b98aa6705c"
+    },
+    {
+      "path": "public/images/awards/cum-laude-graduate-720.webp",
+      "width": 720,
+      "height": 1019,
+      "bytes": 54676,
+      "source": "file-saya/SKL Tegar Ardiyansyah.pdf",
+      "page": 1,
+      "renderWidth": 1343,
+      "masks": [
+        [
+          250,
+          148,
+          1050,
+          72
+        ],
+        [
+          430,
+          357,
+          550,
+          50
+        ],
+        [
+          160,
+          685,
+          720,
+          50
+        ],
+        [
+          160,
+          745,
+          755,
+          55
+        ],
+        [
+          680,
+          1350,
+          520,
+          330
+        ]
+      ],
+      "sourceSha256": "4c3832f83405239e3940eb1009b68805382c2617d7b9533580a849b98aa6705c"
+    },
+    {
+      "path": "public/images/awards/kse-recognition.webp",
+      "width": 1440,
+      "height": 1019,
+      "bytes": 97136,
+      "source": "file-saya/KSE - Tegar Ardiyansyah.pdf",
+      "page": 1,
+      "renderWidth": 1900,
+      "masks": [
+        [
+          620,
+          275,
+          690,
+          55
+        ],
+        [
+          480,
+          900,
+          330,
+          210
+        ],
+        [
+          1200,
+          940,
+          280,
+          170
+        ]
+      ],
+      "sourceSha256": "f81a467c8c3761dad4a64665cdc0126835115d30e8f4d380e6c351bbc560add6"
+    },
+    {
+      "path": "public/images/awards/kse-recognition-720.webp",
+      "width": 720,
+      "height": 509,
+      "bytes": 43522,
+      "source": "file-saya/KSE - Tegar Ardiyansyah.pdf",
+      "page": 1,
+      "renderWidth": 1900,
+      "masks": [
+        [
+          620,
+          275,
+          690,
+          55
+        ],
+        [
+          480,
+          900,
+          330,
+          210
+        ],
+        [
+          1200,
+          940,
+          280,
+          170
+        ]
+      ],
+      "sourceSha256": "f81a467c8c3761dad4a64665cdc0126835115d30e8f4d380e6c351bbc560add6"
+    },
+    {
+      "path": "public/images/awards/west-java-human-rights.webp",
+      "width": 1440,
+      "height": 1018,
+      "bytes": 116370,
+      "source": "file-saya/DUTA HUKUM & HAM (Tegar Ardiyansyah)_compressed.pdf",
+      "page": 1,
+      "renderWidth": 1900,
+      "masks": [
+        [
+          800,
+          443,
+          420,
+          50
+        ],
+        [
+          700,
+          820,
+          900,
+          230
+        ]
+      ],
+      "sourceSha256": "781d9d46805820e22afa1654bd6a5cef696d5c7b2d38470c8fea1cb3d73c8168"
+    },
+    {
+      "path": "public/images/awards/west-java-human-rights-720.webp",
+      "width": 720,
+      "height": 509,
+      "bytes": 41814,
+      "source": "file-saya/DUTA HUKUM & HAM (Tegar Ardiyansyah)_compressed.pdf",
+      "page": 1,
+      "renderWidth": 1900,
+      "masks": [
+        [
+          800,
+          443,
+          420,
+          50
+        ],
+        [
+          700,
+          820,
+          900,
+          230
+        ]
+      ],
+      "sourceSha256": "781d9d46805820e22afa1654bd6a5cef696d5c7b2d38470c8fea1cb3d73c8168"
+    },
+    {
+      "path": "public/images/other-projects/karblox-banova.webp",
+      "width": 582,
+      "height": 185,
+      "bytes": 66366,
+      "source": "file-saya/Banova.png",
+      "sourceSha256": "42a1bb39f6e4e258af515999c284e21b6fce344c560969bf2cf797075c940b14",
+      "masks": []
+    },
+    {
+      "path": "public/images/other-projects/smartsphere.webp",
+      "width": 438,
+      "height": 152,
+      "bytes": 74878,
+      "source": "file-saya/Smartsphere.png",
+      "sourceSha256": "f2deceb86527ec94af078b7144234384ac3d20ff60b840f93b788b7c407419c3",
+      "masks": []
+    },
+    {
+      "path": "public/images/other-projects/tembello.webp",
+      "width": 418,
+      "height": 163,
+      "bytes": 55328,
+      "source": "file-saya/Tembello.png",
+      "sourceSha256": "a558cf40ae6462332d0495e9728f610dec3009b54476e0d2006ed08adb729b67",
+      "masks": [
+        [
+          125,
+          98,
+          131,
+          16
+        ]
+      ]
+    },
+    {
+      "path": "public/images/other-projects/personal-website-projects.webp",
+      "width": 416,
+      "height": 175,
+      "bytes": 14268,
+      "source": "file-saya/PErsonal website project.png",
+      "sourceSha256": "6de774d712857cf287f91157e469e4842de8b1f7de9c3bca138aad343dbab784",
+      "masks": []
+    },
+    {
+      "path": "public/images/other-projects/bitcoin-publication.webp",
+      "width": 1005,
+      "height": 370,
+      "bytes": 34200,
+      "source": "https://journal.lppmunindra.ac.id/index.php/sosio_ekons/article/download/21707/6614",
+      "license": "CC BY 4.0 as printed on the article PDF; header crop only. Tegar Ardiyansyah, Izak Saputra, Tembang Kinanti, Kaela Alifta Rahmanda and Asyari Hasan, 2024.",
+      "checkedAt": "2026-11-27",
+      "crop": {
+        "left": 140,
+        "top": 40,
+        "width": 1005,
+        "height": 370
+      },
+      "renderWidth": 1273
+    },
+    {
+      "path": "public/images/other-projects/fintech-podcast.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 183736,
+      "source": "https://i.ytimg.com/vi/fvbErOrfH_4/hqdefault.jpg",
+      "license": "Authentic thumbnail of the owner-supplied collaborative podcast, hosted by Muhammad Arkaan Satria Utama. Used only to identify and link this video; no video rehosting or third-party reuse license asserted.",
+      "checkedAt": "2026-11-27"
+    }
+  ]
+}

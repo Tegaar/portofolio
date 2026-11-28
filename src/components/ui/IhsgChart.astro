@@ -12,7 +12,6 @@ import { ihsgMarket } from '../../data/market';
 >
   <header class="market-heading">
     <div>
-      <p class="market-eyebrow">Indonesian equity market</p>
       <h2 id="market-title">{ihsgMarket.title} <span>({ihsgMarket.localName})</span></h2>
     </div>
     <span class="market-mark" aria-hidden="true"><ChartNoAxesCombined size={20} strokeWidth={1.5} /></span>
@@ -38,7 +37,6 @@ import { ihsgMarket } from '../../data/market';
         <span class="blue-text">Track all markets on TradingView</span>
       </a>
     </div>
-    <p>{ihsgMarket.dataLabel}</p>
   </footer>
 </section>
 
@@ -51,7 +49,7 @@ import { ihsgMarket } from '../../data/market';
 <style>
   .market-card {
     min-width: 0;
-    padding: clamp(1rem, 2.5vw, 1.75rem);
+    padding: clamp(1rem, 1.5vw, 1.25rem);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-panel);
     background: var(--surface-raised);
@@ -63,16 +61,8 @@ import { ihsgMarket } from '../../data/market';
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding-bottom: var(--space-6);
+    padding-bottom: var(--space-3);
     border-bottom: 1px solid var(--border-default);
-  }
-
-  .market-eyebrow {
-    margin-bottom: var(--space-2);
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   h2 {
@@ -94,8 +84,9 @@ import { ihsgMarket } from '../../data/market';
   }
 
   .market-stage {
-    height: clamp(16rem, 28vw, 20rem);
-    margin-top: var(--space-6);
+    height: clamp(15rem, 30vh, 18rem);
+    height: clamp(15rem, 30svh, 18rem);
+    margin-top: var(--space-3);
   }
 
   .market-embed {
@@ -125,8 +116,7 @@ import { ihsgMarket } from '../../data/market';
 
   .market-caption {
     display: grid;
-    gap: var(--space-2);
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
     color: var(--text-muted);
     font-size: 0.75rem;
     text-align: center;

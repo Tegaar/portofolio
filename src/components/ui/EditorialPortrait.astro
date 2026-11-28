@@ -1,0 +1,91 @@
+---
+import type { PortraitConfig } from '../../data/profile';
+import { selectPortraits } from '../../lib/portrait-selection';
+
+interface Props { portrait: PortraitConfig }
+const { portrait } = Astro.props;
+const images = selectPortraits(portrait.images);
+const isDemo = portrait.isDemo && images.length > 0;
+---
+
+<figure
+  class="portrait-frame"
+  aria-label={isDemo ? 'Demo stock portraits, not the portfolio owner' : 'Personal portraits'}
+  data-editorial-portrait
+  data-portrait-demo={String(isDemo)}
+  data-fan-open="false"
+  data-unavailable-label={portrait.unavailableLabel}
+  data-unavailable-description={portrait.unavailableDescription}
+>
+  <div class="portrait-viewport" id="about-portrait-options">
+    {images.map((asset, index) => {
+      const thumbnail = asset.thumbnail ?? asset.image;
+      return (
+        <a
+          class="portrait-layer"
+          href={asset.image.src}
+          data-portrait-layer
+          data-portrait-state={index === 0 ? 'current' : 'hidden'}
+          data-image-preview
+          data-preview-src={asset.image.src}
+          data-preview-alt={asset.alt}
+          data-preview-focus-id="about-portrait-open"
+          aria-label={`Enlarge photo ${index + 1}: ${asset.alt}`}
+          aria-hidden={index !== 0}
+          tabindex={index === 0 ? 0 : -1}
+          style={`--fan-x: ${[-12, -4, 4, 12][index]}%; --fan-angle: ${[-12, -4, 4, 12][index]}deg; --grid-x: ${index % 2 ? 24 : -24}%; --grid-y: ${index < 2 ? -24 : 24}%; --card-order: ${index + 1}`}
+        >
+          <img class="portrait-image" src={thumbnail.src} alt={asset.alt} width={thumbnail.width} height={thumbnail.height} loading="lazy" decoding="async" />
+        </a>
+      );
+    })}
+    {images.length > 1 && <button class="portrait-open" id="about-portrait-open" type="button" data-portrait-open aria-label={`View all ${images.length} portraits`} aria-controls="about-portrait-options" aria-expanded="false" hidden></button>}
+    {images.length > 1 && <button class="portrait-dismiss" type="button" data-portrait-dismiss hidden>Close photos</button>}
+    <div class="portrait-placeholder" role="img" aria-label={portrait.placeholderDescription} data-portrait-placeholder hidden={images.length > 0}>
+      <span class="portrait-initials" aria-hidden="true">{portrait.initials}</span>
+      <span class="portrait-placeholder-label" data-portrait-placeholder-label aria-hidden="true">{portrait.placeholderLabel}</span>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { initializePortraits } from '../../lib/portrait-interactions';
+  initializePortraits();
+</script>
+
+<style>
+  .portrait-frame { position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 4; margin: 0; border-radius: var(--radius-panel); }
+  .portrait-frame::before { content: ''; position: absolute; inset: 0.5rem 0.125rem 0.125rem 0.5rem; border: 1px solid var(--border-default); border-radius: var(--radius-panel); background: color-mix(in srgb, var(--accent-primary) 5%, var(--surface-raised)); pointer-events: none; }
+  .portrait-viewport { position: absolute; inset: 0 0.5rem auto 0; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--border-default); border-radius: var(--radius-panel); background: var(--surface-raised); }
+  .portrait-layer { position: absolute; inset: 0; display: block; overflow: hidden; border: 1px solid transparent; border-radius: inherit; opacity: 0; pointer-events: none; transform: none; transform-origin: 50% 58%; }
+  .portrait-layer[data-portrait-state='previous'] { z-index: 1; opacity: 1; }
+  .portrait-layer[data-portrait-state='current'] { z-index: 2; opacity: 1; pointer-events: auto; }
+  .portrait-layer[data-failed='true'] { opacity: 0 !important; pointer-events: none !important; }
+  .portrait-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .portrait-open { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  .portrait-open:focus-visible { outline-offset: -5px; }
+  .portrait-dismiss { position: absolute; z-index: 20; right: 50%; bottom: var(--space-2); transform: translateX(50%); min-height: var(--control-size); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-interactive); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: 0.75rem; cursor: pointer; }
+  .portrait-frame[data-fan-open='true'] .portrait-layer { z-index: var(--card-order); opacity: 1; pointer-events: auto; border-color: var(--border-interactive); box-shadow: 0 0.5rem 1.25rem #0003; transform: translate(var(--grid-x), var(--grid-y)) scale(0.44); }
+  .portrait-frame[data-fan-open='true'] .portrait-layer:focus-visible { z-index: 10; border-color: var(--accent-primary); outline-offset: -4px; }
+  .portrait-frame[data-fan-open='true']::before, .portrait-frame:focus-within::before { border-color: var(--accent-primary); box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent-primary) 18%, transparent); }
+  .portrait-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-6); padding: var(--space-6); background: linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 65%); }
+  .portrait-initials { color: color-mix(in srgb, var(--accent-primary) 28%, var(--surface-raised)); font-size: clamp(5rem, 10vw, 8rem); font-weight: 500; letter-spacing: -0.07em; line-height: 1; }
+  .portrait-placeholder-label { max-width: 15rem; color: var(--text-muted); font-size: 0.75rem; text-align: center; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+    .portrait-frame[data-fan-open='true'] .portrait-layer { transform: translateX(var(--fan-x)) rotate(var(--fan-angle)) scale(0.52); }
+    .portrait-frame[data-fan-open='true'] .portrait-layer:hover, .portrait-frame[data-fan-open='true'] .portrait-layer:focus-visible { z-index: 10; border-color: var(--accent-primary); transform: translate(var(--fan-x), -3%) rotate(var(--fan-angle)) scale(0.6); box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--accent-primary) 22%, transparent); }
+    .portrait-frame:hover::before { border-color: var(--accent-primary); transform: translate(0.125rem, 0.125rem); box-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent-primary) 18%, transparent); }
+    .portrait-frame:hover .portrait-viewport { border-color: var(--border-interactive); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-layer { transition: opacity 500ms var(--ease-standard), transform 450ms var(--ease-standard), border-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard); }
+    .portrait-frame::before { transition: border-color var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard); }
+    .portrait-viewport { transition: border-color var(--duration-normal) var(--ease-standard); }
+    :global([data-about-group='portrait'][data-about-revealed='true']) .portrait-frame::before { animation: portrait-frame-arrive 640ms 200ms var(--ease-standard) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-frame:hover::before { transform: none; }
+    .portrait-frame[data-fan-open='true'] .portrait-layer, .portrait-frame[data-fan-open='true'] .portrait-layer:hover, .portrait-frame[data-fan-open='true'] .portrait-layer:focus-visible { transform: translate(var(--grid-x), var(--grid-y)) scale(0.44); }
+  }
+  @keyframes portrait-frame-arrive { from { opacity: 0; } to { opacity: 1; } }
+</style>

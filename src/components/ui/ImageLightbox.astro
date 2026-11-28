@@ -1,0 +1,37 @@
+---
+import { X } from 'lucide-react';
+---
+
+<dialog class="image-lightbox" data-image-lightbox aria-labelledby="image-lightbox-title">
+  <div class="lightbox-toolbar">
+    <h2 id="image-lightbox-title">Image preview</h2>
+    <button class="lightbox-close" type="button" data-lightbox-close autofocus><X size={20} aria-hidden="true" /> Close</button>
+  </div>
+  <div class="lightbox-content" data-lightbox-content tabindex="0" aria-label="Image preview; scroll to inspect the complete document">
+    <p class="lightbox-status" data-lightbox-status role="status">Loading image…</p>
+    <img class="lightbox-image" data-lightbox-image alt="" decoding="async" />
+  </div>
+</dialog>
+
+<script>
+  import { initializeImagePreview } from '../../lib/image-preview';
+  initializeImagePreview();
+</script>
+
+<style>
+  .image-lightbox { width: min(94vw, 100rem); max-width: none; max-height: 94svh; margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--border-interactive); border-radius: var(--radius-panel); background: var(--surface-page); color: var(--text-primary); box-shadow: 0 1.5rem 5rem #0006; }
+  .image-lightbox::backdrop { background: #050914d9; }
+  .lightbox-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-default); }
+  h2 { margin: 0; font-size: 0.875rem; font-weight: 550; }
+  .lightbox-close { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-size); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: 0.875rem; cursor: pointer; }
+  .lightbox-close:hover { border-color: var(--accent-primary); }
+  .lightbox-content { position: relative; display: grid; justify-items: center; max-height: calc(94svh - 5rem); min-height: 8rem; padding: var(--space-4); overflow: auto; overscroll-behavior: contain; }
+  .lightbox-image { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(94svh - 7rem); margin: auto; object-fit: contain; }
+  .image-lightbox[data-preview-kind='document'][data-tall-document='true'] .lightbox-image { width: min(100%, 90rem); max-height: none; }
+  .lightbox-status { align-self: center; margin: auto; padding: var(--space-4); color: var(--text-secondary); text-align: center; font-size: 0.875rem; }
+  .image-lightbox[data-loading='true'] .lightbox-image { visibility: hidden; }
+  .image-lightbox[data-failed='true'] .lightbox-image { display: none; }
+  @media (max-width: 30rem) {
+    .lightbox-content { padding: var(--space-2); }
+  }
+</style>

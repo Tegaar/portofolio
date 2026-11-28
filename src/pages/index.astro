@@ -3,6 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteIdentity } from '../data/site';
 import { heroProfile } from '../data/profile';
 import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Education from '../components/sections/Education.astro';
+import Experience from '../components/sections/Experience.astro';
+import SelectedWork from '../components/sections/SelectedWork.astro';
+import ProfessionalDevelopment from '../components/sections/ProfessionalDevelopment.astro';
+import Contact from '../components/sections/Contact.astro';
 ---
 
 <BaseLayout
@@ -10,4 +16,10 @@ import Hero from '../components/sections/Hero.astro';
   description={heroProfile.description}
 >
   <Hero />
+  <About />
+  <Education />
+  <Experience />
+  <SelectedWork />
+  <ProfessionalDevelopment />
+  <Contact />
 </BaseLayout>
