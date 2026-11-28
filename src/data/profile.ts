@@ -11,8 +11,8 @@ interface HeroAction {
 export const heroProfile = {
   greeting: "Hello, I'm",
   name: siteIdentity.owner,
-  positioning: 'Finance Graduate & Aspiring Financial Analyst',
-  roles: ['Finance Graduate', 'Aspiring Financial Analyst'],
+  positioning: 'Appraisal & Aspiring Financial Planning & Analyst',
+  roles: ['Appraisal Asset & Property', 'Aspiring Financial Planning & Analyst'],
   introduction:
     "I'm a Management graduate with a finance focus, interested in making financial information clear and useful. My background combines financial studies with experience in property valuation.",
   description:

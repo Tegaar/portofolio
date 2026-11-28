@@ -6,7 +6,11 @@ import ThemeToggle from './ThemeToggle.astro';
 <header class="site-header" data-site-header>
   <div class="container header-content">
     <a class="brand" href={siteIdentity.homePath} aria-label={`${siteIdentity.brand} — home`}>
-      {siteIdentity.brand}<span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-logo brand-logo--light" src="/images/branding/personal-logo-navbar.png" width="124" height="120" alt="" decoding="sync" />
+        <img class="brand-logo brand-logo--dark" src="/images/branding/personal-logo-navbar-dark.png" width="124" height="120" alt="" decoding="sync" />
+      </span>
+      <span>{siteIdentity.brand}</span>
     </a>
     <div class="header-actions">
       <nav aria-label="Primary navigation">
@@ -68,10 +72,10 @@ import ThemeToggle from './ThemeToggle.astro';
 
   .brand {
     display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-1);
+    align-items: center;
+    gap: var(--space-2);
     min-height: var(--control-size);
-    padding-block: var(--space-2);
+    height: var(--control-size);
     font-size: 1.125rem;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -80,12 +84,25 @@ import ThemeToggle from './ThemeToggle.astro';
     text-decoration: none;
   }
 
-  .brand-dot {
-    width: 0.3rem;
-    height: 0.3rem;
-    border-radius: var(--radius-pill);
-    background: var(--accent-primary);
+  .brand-mark {
+    display: grid;
+    flex: none;
+    width: 31px;
+    height: 30px;
   }
+
+  .brand-logo {
+    display: block;
+    grid-area: 1 / 1;
+    width: 31px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .brand-logo--light { visibility: hidden; }
+
+  :global([data-theme='light']) .brand-logo--light { visibility: visible; }
+  :global([data-theme='light']) .brand-logo--dark { visibility: hidden; }
 
   .header-actions {
     gap: var(--space-4);

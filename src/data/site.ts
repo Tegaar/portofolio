@@ -1,5 +1,6 @@
 export const siteIdentity = {
   brand: 'TEGAR',
+  homeTitle: 'Tegar | Personal Portfolio',
   owner: 'Tegar Ardiyansyah',
   homePath: '/',
   tagline: 'Finance · Analysis · Valuation',
