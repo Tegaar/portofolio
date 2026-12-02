@@ -36,30 +36,30 @@
       "id": "jisdor",
       "title": "USD/IDR JISDOR",
       "currentValue": 18392,
-      "previousValue": 18375,
+      "previousValue": 18392,
       "unit": "idr-per-usd",
       "precision": 0,
       "observationPeriod": {
         "kind": "date",
-        "iso": "2026-11-30"
+        "iso": "2026-12-01"
       },
       "comparisonPeriod": {
         "kind": "date",
-        "iso": "2026-11-27"
+        "iso": "2026-11-30"
       },
       "sourceName": "Bank Indonesia",
       "sourceIdentity": "bi:fx:jisdor-usd-idr",
       "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-      "checkedAt": "2026-12-01",
-      "retrievedAt": "2026-11-30T23:38:50.854Z",
-      "publishedAt": "2026-11-30",
+      "checkedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T08:13:28.469Z",
+      "publishedAt": "2026-12-01",
       "updateMode": "automatic",
       "verificationStatus": "verified",
       "freshnessStatus": "fresh",
       "provenance": {
         "method": "official-html-table",
         "retrievalUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-        "sha256": "16cb6525782fb588cd8f9f9298f67089d38557366924e747a7385d0b9bf9b351"
+        "sha256": "2eaff9cf2e990faedc93fb2c8880bbb2cc40aae6ad8f648a44f122c16ff6f7a1"
       }
     },
     {
