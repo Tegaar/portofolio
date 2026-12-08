@@ -35,31 +35,31 @@
     {
       "id": "jisdor",
       "title": "USD/IDR JISDOR",
-      "currentValue": 18404,
-      "previousValue": 18417,
+      "currentValue": 18380,
+      "previousValue": 18404,
       "unit": "idr-per-usd",
       "precision": 0,
       "observationPeriod": {
         "kind": "date",
-        "iso": "2026-12-07"
+        "iso": "2026-12-08"
       },
       "comparisonPeriod": {
         "kind": "date",
-        "iso": "2026-12-04"
+        "iso": "2026-12-07"
       },
       "sourceName": "Bank Indonesia",
       "sourceIdentity": "bi:fx:jisdor-usd-idr",
       "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-      "checkedAt": "2026-12-08",
-      "retrievedAt": "2026-12-07T23:59:30.168Z",
-      "publishedAt": "2026-12-07",
+      "checkedAt": "2026-12-09",
+      "retrievedAt": "2026-12-08T22:02:42.184Z",
+      "publishedAt": "2026-12-08",
       "updateMode": "automatic",
       "verificationStatus": "verified",
       "freshnessStatus": "fresh",
       "provenance": {
         "method": "official-html-table",
         "retrievalUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-        "sha256": "c98b621680c3c55790c5c73db7dfb7f810ba2f0ee1150221af5b8485f9a88529"
+        "sha256": "c914288a36eaf02b8773abd26a1e19860d117be813b25cf55e22d8be9aad3011"
       }
     },
     {
@@ -95,30 +95,31 @@
     {
       "id": "consumer-confidence",
       "title": "Consumer Confidence Index (IKK)",
-      "currentValue": 119.9,
-      "previousValue": 118.1,
+      "currentValue": 119.7,
+      "previousValue": 119.9,
       "unit": "index-points",
+      "precision": 1,
       "observationPeriod": {
         "kind": "month",
-        "iso": "2026-10"
+        "iso": "2026-11"
       },
       "comparisonPeriod": {
         "kind": "month",
-        "iso": "2026-09"
+        "iso": "2026-10"
       },
       "sourceName": "Bank Indonesia",
-      "sourceUrl": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2824526.aspx",
-      "checkedAt": "2026-11-17",
-      "precision": 1,
       "sourceIdentity": "bi:consumer-survey:ikk-headline",
-      "retrievedAt": null,
+      "sourceUrl": "https://www.bi.go.id/id/publikasi/laporan/Pages/SK-November-2026.aspx",
+      "checkedAt": "2026-12-09",
+      "retrievedAt": "2026-12-08T22:02:42.184Z",
       "publishedAt": null,
-      "updateMode": "manual",
-      "verificationStatus": "manually_verified",
-      "freshnessStatus": "unknown",
+      "updateMode": "automatic",
+      "verificationStatus": "verified",
+      "freshnessStatus": "fresh",
       "provenance": {
-        "method": "legacy-manual",
-        "reason": "Migrated without altering the owner-approved 17 November 2026 snapshot. Legacy BI monthly comparator and BI-cited BPS source are preserved until a validated update."
+        "method": "official-zip-xlsx",
+        "retrievalUrl": "https://www.bi.go.id/id/publikasi/laporan/Documents/Data-Series-SK-November-2026.zip",
+        "sha256": "cb3c3cfc6faaa85692f0b28a3f2378361b402b7039eea77ab5e8d1c955f485c5"
       }
     }
   ]
