@@ -26,3 +26,11 @@ pnpm-debug.log*
 
 # Private owner-supplied originals; only reviewed web derivatives belong in assets.
 /file-saya/
+
+# Local PowerShell cache accidentally generated inside the workspace.
+/Microsoft/
+
+# Local hosting metadata and Windows Explorer cache.
+/.vercel/
+Thumbs.db
+Desktop.ini
