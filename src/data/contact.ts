@@ -15,7 +15,7 @@ export const contactDetails: ContactDetails = {
   whatsapp: '+6287811809343',
   linkedin: 'https://www.linkedin.com/in/tegara/',
   github: 'https://github.com/tegaar',
-  cv: 'https://drive.google.com/file/d/1kzyu_5AXneFWplSjQJjny7kzrHJGGSzp/view?usp=sharing',
+  cv: 'https://drive.google.com/file/d/1ecJ-S6z4w5DSTYiYIwZ157BsG4EMd0Vr/view?usp=sharing',
 };
 
 export const contactCopy = {
