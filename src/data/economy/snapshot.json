@@ -4,62 +4,62 @@
     {
       "id": "bi-rate",
       "title": "BI-Rate",
-      "currentValue": 6,
-      "previousValue": 5.75,
+      "currentValue": 6.25,
+      "previousValue": 6,
       "unit": "percent",
       "precision": 2,
       "observationPeriod": {
         "kind": "date",
-        "iso": "2026-11-18"
+        "iso": "2026-12-16"
       },
       "comparisonPeriod": {
         "kind": "date",
-        "iso": "2026-10-21"
+        "iso": "2026-11-18"
       },
       "comparisonContext": "policy decision",
       "sourceName": "Bank Indonesia",
       "sourceIdentity": "bi:policy:bi-rate",
       "sourceUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
-      "checkedAt": "2026-11-28",
-      "retrievedAt": "2026-11-28T16:04:28.507Z",
-      "publishedAt": "2026-11-18",
+      "checkedAt": "2026-12-17",
+      "retrievedAt": "2026-12-16T20:00:41.598Z",
+      "publishedAt": "2026-12-16",
       "updateMode": "automatic",
       "verificationStatus": "verified",
       "freshnessStatus": "fresh",
       "provenance": {
         "method": "official-html-table",
         "retrievalUrl": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
-        "sha256": "cef5126338596b1509c51ca8058bf61243b3f96758a28c6efffa845101a0a58b"
+        "sha256": "36486413932b9907fcc1b901fbb143c96f4f026fb6774fe1173c31bb673467ce"
       }
     },
     {
       "id": "jisdor",
       "title": "USD/IDR JISDOR",
-      "currentValue": 18438,
-      "previousValue": 18421,
+      "currentValue": 18417,
+      "previousValue": 18438,
       "unit": "idr-per-usd",
       "precision": 0,
       "observationPeriod": {
         "kind": "date",
-        "iso": "2026-12-15"
+        "iso": "2026-12-16"
       },
       "comparisonPeriod": {
         "kind": "date",
-        "iso": "2026-12-14"
+        "iso": "2026-12-15"
       },
       "sourceName": "Bank Indonesia",
       "sourceIdentity": "bi:fx:jisdor-usd-idr",
       "sourceUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-      "checkedAt": "2026-12-16",
-      "retrievedAt": "2026-12-16T04:50:52.273Z",
-      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17",
+      "retrievedAt": "2026-12-16T20:00:41.598Z",
+      "publishedAt": "2026-12-16",
       "updateMode": "automatic",
       "verificationStatus": "verified",
       "freshnessStatus": "fresh",
       "provenance": {
         "method": "official-html-table",
         "retrievalUrl": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/Default.aspx",
-        "sha256": "5c8b5bb16c7fb28480ea2c057b19ad2a5dae351b5a2d5fdda2df5e69caa6c175"
+        "sha256": "d0d0e7bcccba358018ff8909ca12cc89ce14012f27b1b42b6aa193c5cbf16f69"
       }
     },
     {
